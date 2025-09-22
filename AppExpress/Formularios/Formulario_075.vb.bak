@@ -1,0 +1,242 @@
+﻿Imports System.Data.OleDb
+Imports System.Data.SqlClient
+Imports System.IO.File
+Imports System.Data.Common
+Imports System
+Imports System.IO
+Imports System.Data
+Imports System.Text
+Imports System.Windows.Forms.Binding
+Imports System.Data.OleDb.OleDbDataReader
+Imports System.Data.OleDb.OleDbDataAdapter
+Imports Microsoft.VisualBasic.FileSystem
+Imports Microsoft.VisualBasic
+Imports System.Drawing
+
+Public Class Formulario_069
+
+    Dim io_form As Byte = 0
+    Dim reser_Cliente As Double = 0
+    Dim reser_Id As Integer = 0
+    Public Sub New(ByVal v_Id As Integer)
+        InitializeComponent()
+        reser_Id = v_Id
+    End Sub
+
+
+    Private Sub TextBox17_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox17.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+    Private Sub TextBox1_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox1.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            SendKeys.Send("{TAB}")
+        End If
+    End Sub
+    Private Sub Formulario_069_Load(sender As Object, e As System.EventArgs) Handles Me.Load
+
+        inicializo_campos_pantalla()
+
+        If reser_Id = 0 Then
+            io_form = 1
+            Button3.Visible = False
+
+            ultimo_numero()
+        Else
+            io_form = 2
+            TextBox3.Text = reser_Id
+            Call lectura(reser_Id)
+        End If
+
+    End Sub
+    Private Sub lectura(ByVal xId As Integer)
+        Try
+
+            Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim InsSql As String = "Select * from  Codigos_Cajas Where Id=" & xId & " "
+
+            Dim cmdBuscar As New OleDbCommand(InsSql, ConSql)
+            Dim drBuscar As OleDbDataReader = cmdBuscar.ExecuteReader
+
+            If drBuscar.HasRows Then 'Tiene filas
+                If drBuscar.Read Then
+                    TextBox17.Text = drBuscar("Detalle").ToString
+                End If
+
+                RadioButton1.Checked = True
+                If Val(drBuscar("DebCre").ToString) = 1 Then
+                    RadioButton1.Checked = True
+                End If
+                If Val(drBuscar("DebCre").ToString) = 2 Then
+                    RadioButton2.Checked = True
+                End If
+
+            End If
+            drBuscar.Close()
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+
+    End Sub
+
+    Private Sub inicializo_campos_pantalla()
+        TextBox1.Text = ""
+        TextBox3.Text = ""
+        TextBox17.Text = ""
+        CheckBox1.Checked = True
+        RadioButton1.Checked = True
+    End Sub
+
+    Private Sub Button5_Click(sender As System.Object, e As System.EventArgs) Handles Button5.Click
+        Me.Close()
+    End Sub
+
+    Private Sub actualizar_registro()
+
+        If TextBox17.Text.Trim = "" Then
+            MessageBox.Show("Debe especificar detalle del Código !!! ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+        If TextBox1.Text.Trim = "" Then
+            MessageBox.Show("Debe especificar Abreviatura del Código !!! ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+
+        Dim v_1 As Integer = Val(TextBox3.Text.Trim)
+        Dim v_2 As String = TextBox17.Text.Trim
+        Dim v_3 As Byte = 0
+        Dim v_4 As Byte = 1
+        Dim v_5 As String = TextBox1.Text.Trim
+
+        If CheckBox1.Checked = False Then
+            v_4 = 0
+        End If
+
+        If RadioButton1.Checked = True Then
+            v_3 = 1
+        End If
+        If RadioButton2.Checked = True Then
+            v_3 = 2
+        End If
+
+        Dim j1 As Integer
+        Dim j2 As String
+        Dim j3 As String
+
+        j1 = Val(rsv_Usuario)
+        Dim fechaHoy As String
+        fechaHoy = Today.ToString
+        j2 = FormatDateTime(fechaHoy, DateFormat.ShortDate) '10/01/2009
+        j3 = TimeOfDay.ToString("hh:mm:ss")
+
+        Dim InsSql As String = ""
+
+        If io_form = 1 Then
+            InsSql = "INSERT INTO Codigos_Cajas (Id,Detalle,DebCre,Imputable,Abrev,"
+            InsSql = InsSql & "UsuarioAlta,HoraAlta,FechaAlta) VALUES "
+            InsSql = InsSql & "(" & v_1 & ",'" & v_2 & "'," & v_3 & "," & v_4 & ",'" & v_5 & "',"
+            InsSql = InsSql & "" & j1 & ",'" & j3 & "','" & j2 & "')"
+        End If
+        If io_form = 2 Then
+            InsSql = "UPDATE Codigos_Cajas SET  Detalle='" & v_2 & "',DebCre=" & v_3 & ",Imputable=" & v_4 & ",Abrev='" & v_5 & "',"
+            InsSql = InsSql & "UsuarioAlta=" & j1 & ",HoraAlta='" & j3 & "',FechaAlta='" & j2 & "' WHERE id= " & reser_Id & ""
+        End If
+
+        Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+
+        Dim ConSql As New OleDbConnection(Conexion)
+        If ConSql.State = ConnectionState.Closed Then
+            ConSql.Open()
+        End If
+
+        Dim cmdActualizar As New OleDbCommand(InsSql, ConSql)
+        cmdActualizar.ExecuteNonQuery()
+        cmdActualizar.Dispose()
+
+        Me.Close()
+
+    End Sub
+    Private Sub Button3_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button3.Click
+        If io_form = 1 Then
+            Exit Sub
+        End If
+
+        Dim ok As Byte = 0
+        ok = MessageBox.Show(Me, "Confirma que desea eliminar el Código seleccionado", rsv_NombreModulo, MessageBoxButtons.YesNo, MessageBoxIcon.Information)
+
+        If ok <> 6 Then
+            Exit Sub
+        End If
+
+        Dim j1 As Integer
+        Dim j2 As String
+        Dim j3 As String
+
+        j1 = Val(rsv_Usuario)
+        Dim fechaHoy As String
+        fechaHoy = Today.ToString
+        j2 = FormatDateTime(fechaHoy, DateFormat.ShortDate) '10/01/2009
+        j3 = TimeOfDay.ToString("hh:mm:ss")
+
+        Dim InsSql As String = ""
+
+        InsSql = "UPDATE Codigos_Cajas SET Estado=9,"
+        InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & reser_Id & " And Estado=0"
+
+        Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+
+        Dim ConSql As New OleDbConnection(Conexion)
+        If ConSql.State = ConnectionState.Closed Then
+            ConSql.Open()
+        End If
+
+        Dim cmdActualizar As New OleDbCommand(InsSql, ConSql)
+        cmdActualizar.ExecuteNonQuery()
+        cmdActualizar.Dispose()
+
+        Me.Close()
+    End Sub
+
+    Private Sub Button4_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button4.Click
+        actualizar_registro()
+    End Sub
+    Private Sub ultimo_numero()
+        Try
+
+            Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            TextBox3.Text = 1
+
+            Dim InsSql As String = "Select * from Codigos_Cajas Order By ID DESC "
+
+            Dim cmdBuscar As New OleDbCommand(InsSql, ConSql)
+            Dim drBuscar As OleDbDataReader = cmdBuscar.ExecuteReader
+
+            If drBuscar.HasRows Then 'Tiene filas
+                If drBuscar.Read Then
+                    TextBox3.Text = Val(drBuscar("Id").ToString) + 1
+                End If
+            End If
+
+            drBuscar.Close()
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+
+    End Sub
+
+End Class
