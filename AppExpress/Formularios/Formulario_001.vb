@@ -18,12 +18,16 @@ Public Class Formulario_001
 
     Dim Intentos As Byte = 0
     Private Sub Formulario_001_Load(sender As Object, e As EventArgs) Handles Me.Load
-        TextBox1.Text = "admin"
+        TextBox1.Text = ""
         Label3.Text = Nombre_Empresa_Pantalla()
         Call cargar_combobox_usuarios(ComboBox1)
+        CenterPictureBox()
         BtnAceptar.Select()
     End Sub
-
+    Private Sub CenterPictureBox()
+        PictureBox1.Left = (Me.ClientSize.Width - PictureBox1.Width) \ 2
+        PictureBox1.Top = (Me.ClientSize.Height - PictureBox1.Height) \ 2
+    End Sub
     Private Sub TextBox1_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox1.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
             e.Handled = True
@@ -149,6 +153,7 @@ Public Class Formulario_001
                             MessageBox.Show("Debe realizar el cambio de su palabra clave. Clave Vencida", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                         Else
 
+
                             MessageBox.Show("Bienvenido al aplicativo de Gestión de Venta Usuario " & ComboBox1.Text, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Information)
                             Dim cmdConectar As New OleDbCommand("Update Express_Usuarios set UltimoAcceso ='" & fechaHoy & "' Where CodigoUsuario = " & Val(ComboBox1.SelectedValue.ToString) & " ", ConSql)
                             cmdConectar.ExecuteNonQuery()
@@ -200,4 +205,6 @@ Public Class Formulario_001
     Private Sub ComboBox1_SelectedValueChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedValueChanged
         Intentos = 0
     End Sub
+
+
 End Class

@@ -404,9 +404,18 @@ Module reportes_comprobantes
                     End If
 
                     registro("ClienteNombre") = drRecordSet("Nombre").ToString.Trim.ToUpper
-                    registro("ClienteDomicilio") = drRecordSet("Domicilio").ToString.Trim.ToUpper & " " &
+
+                    Dim xDomicilioRedefinido As String = ""
+
+                    xDomicilioRedefinido = drRecordSet("Domicilio").ToString.Trim.ToUpper & " " &
                                            drRecordSet("Ciudad").ToString.Trim.ToUpper & " " &
                                            drRecordSet("Provincia").ToString.Trim.ToUpper
+
+                    If xDomicilioRedefinido.Trim.Length < 5 Then
+                        xDomicilioRedefinido = ""
+                    End If
+
+                    registro("ClienteDomicilio") = xDomicilioRedefinido
                     registro("ClienteProvincia") = " "
 
                     If Convert.ToDouble(drRecordSet("TipoDocumento").ToString) = 80 Then
@@ -586,6 +595,10 @@ Module reportes_comprobantes
 
             If System.IO.File.Exists(rsv_Path_Qr) = True Then
                 System.IO.File.Delete(rsv_Path_Qr)
+            End If
+
+            If xTipoImpresora = 2 Then
+                Call impresion_resumen_pago(xTipoComprobante, xLetraComprobante, xNumeroComprobante, xFecha, xTipoImpresora)
             End If
 
         Catch ex As Exception
@@ -1157,10 +1170,207 @@ Module reportes_comprobantes
                 System.IO.File.Delete(rsv_Path_Qr)
             End If
 
+            If xTipoImpresora = 2 Then
+                Call impresion_resumen_pago(xTipoComprobante, xLetraComprobante, xNumeroComprobante, xFecha, xTipoImpresora)
+            End If
+
         Catch ex As Exception
             MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
         End Try
 
     End Sub
 
+
+
+    Private Sub impresion_resumen_pago(ByVal xTipoComprobante As Byte,
+                                      ByVal xLetraComprobante As String,
+                                      ByVal xNumeroComprobante As String,
+                                      ByVal xFecha As String,
+                                      ByVal xTipoImpresora As Byte)
+
+        Dim dts As New DataSet
+
+        Try
+
+            Dim rsv_PathLogo As String = My.Computer.FileSystem.CurrentDirectory
+
+            Dim tabla As DataTable
+            Dim campo As DataColumn
+            Dim registro As DataRow
+            tabla = New DataTable("ResumenPago")
+            campo = New DataColumn("Detalle1", GetType(System.String))
+            campo.DefaultValue = " "
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Detalle2", GetType(System.String))
+            campo.DefaultValue = " "
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Detalle3", GetType(System.String))
+            campo.DefaultValue = " "
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Detalle4", GetType(System.String))
+            campo.DefaultValue = " "
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Importe1", GetType(System.Double))
+            campo.DefaultValue = 0
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Importe2", GetType(System.Double))
+            campo.DefaultValue = 0
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Importe3", GetType(System.Double))
+            campo.DefaultValue = 0
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Importe4", GetType(System.Double))
+            campo.DefaultValue = 0
+            tabla.Columns.Add(campo)
+            campo = New DataColumn("Tipo", GetType(System.String))
+            campo.DefaultValue = " "
+            tabla.Columns.Add(campo)
+
+
+
+            registro = tabla.NewRow
+
+            Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim Sql As String = "Select * From Express_Ventas_detalle WHERE (TipoComprobante= " & xTipoComprobante & ") AND (LetraComprobante= '" & xLetraComprobante & "') AND (NumeroComprobante= '" & xNumeroComprobante & "') AND (Fecha='" & xFecha & "') And (Estado=0) Order by Orden"
+            Dim cmdRecordSet As New OleDbCommand(Sql, ConSql)
+            Dim drRecordSet As OleDbDataReader = cmdRecordSet.ExecuteReader
+            If drRecordSet.HasRows Then 'Tiene filas
+                If drRecordSet.Read Then
+                    If CDbl(drRecordSet("ImpTarj1").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "VISA DEBITO"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj1").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon1").ToString)
+                        registro("Tipo") = "3"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTarj2").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "MAESTRO"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj2").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon2").ToString)
+                        registro("Tipo") = "3"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTarj3").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "VISA"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj3").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon3").ToString)
+                        registro("importe3") = Convert.ToDouble(drRecordSet("Cuotas1").ToString)
+                        registro("Tipo") = "2"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTarj4").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "MASTERCARD"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj4").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon4").ToString)
+                        registro("importe3") = Convert.ToDouble(drRecordSet("Cuotas2").ToString)
+                        registro("Tipo") = "2"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTarj5").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "AMERICAN EXPRESS"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj5").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon5").ToString)
+                        registro("importe3") = Convert.ToDouble(drRecordSet("Cuotas3").ToString)
+                        registro("Tipo") = "2"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTarj6").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "CABAL"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTarj6").ToString)
+                        registro("Importe2") = Convert.ToDouble(drRecordSet("Cupon6").ToString)
+                        registro("importe3") = Convert.ToDouble(drRecordSet("Cuotas4").ToString)
+                        registro("Tipo") = "2"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("Efectivo").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "PAGO CONTADO"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("Efectivo").ToString)
+                        registro("Tipo") = "1"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("CtaCte").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "CUENTA CORRIENTE"
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("CtaCte").ToString)
+                        registro("Tipo") = "1"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                    If CDbl(drRecordSet("ImpTrans").ToString) <> 0 Then
+                        registro = tabla.NewRow
+                        registro("Detalle1") = "TRANSFERENCIA"
+                        registro("Detalle2") = parametro_Sistema(10, Val(drRecordSet("NroBanco").ToString))
+                        registro("Importe1") = Convert.ToDouble(drRecordSet("ImpTrans").ToString)
+                        registro("Detalle3") = drRecordSet("NroTrans").ToString
+
+                        registro("Tipo") = "4"
+                        tabla.Rows.Add(registro)
+                    End If
+
+                End If
+            End If
+
+                dts.Tables.Add(tabla)
+
+            If xTipoImpresora = 0 Then
+                Dim mi_CryResumen As New CrResumenPago()
+                mi_CryResumen.SetDataSource(dts.Tables("ResumenPago"))
+                Dim miForma As New Formulario_500()
+                miForma.CrvReportes.ReportSource = mi_CryResumen
+                miForma.ShowDialog()
+                mi_CryResumen.Dispose()
+            End If
+
+            If xTipoImpresora = 1 Then
+                Dim mi_CryResumen As New CrResumenPago()
+                mi_CryResumen.SetDataSource(dts.Tables("ResumenPago"))
+                Dim miForma As New Formulario_500()
+                miForma.CrvReportes.ReportSource = mi_CryResumen
+                mi_CryResumen.PrintOptions.PrinterName = rsv_Impresora_Defecto
+                mi_CryResumen.PrintToPrinter(1, True, 0, 0)
+                mi_CryResumen.Dispose()
+            End If
+
+            If xTipoImpresora = 2 Then
+                Dim mi_CryResumen As New CrResumenPago()
+                mi_CryResumen.SetDataSource(dts.Tables("ResumenPago"))
+                Dim miForma As New Formulario_500()
+                miForma.CrvReportes.ReportSource = mi_CryResumen
+                mi_CryResumen.PrintOptions.PrinterName = rsv_Impresora_Termica
+                mi_CryResumen.PrintToPrinter(1, True, 0, 0)
+                mi_CryResumen.Dispose()
+            End If
+
+            If xTipoImpresora = 3 Then
+                Dim mi_CryResumen As New CrResumenPago()
+                mi_CryResumen.SetDataSource(dts.Tables("ResumenPago"))
+                mi_CryResumen.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, xNombreArchivo)
+                mi_CryResumen.Dispose()
+            End If
+
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+
+    End Sub
 End Module

@@ -127,7 +127,7 @@ Public Class Formulario_027
 
         Dim xTit1 As String = "Confirmación de Eliminación del Registro."
         Dim xMsg1 As String = "Confirme con Seguridad la baja del Registro !!!"
-        Dim FormularioX_open As New Formulario_003(xTit1, xMsg1)
+        Dim FormularioX_open As New Formulario_019(xTit1, xMsg1)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub

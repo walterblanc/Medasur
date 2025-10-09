@@ -34,15 +34,26 @@ Public Class Formulario_022
         If e.KeyCode = Keys.F5 Then
             Call Boton_f5()
         End If
+        If e.KeyCode = Keys.F6 Then
+            Call Boton_f6()
+        End If
+        If e.KeyCode = Keys.F7 Then
+            Call Boton_f7()
+        End If
+        If e.KeyCode = Keys.F8 Then
+            Call Boton_f8()
+        End If
         If e.KeyCode = Keys.F12 Or e.KeyCode = Keys.Escape Then
             Call Boton_f12()
         End If
 
     End Sub
+
     Private Sub Boton_f1()
-        Dim Formulario_open1 As New Formulario_026()
+        Dim Formulario_open1 As New Formulario_043()
         Formulario_open1.ShowDialog()
     End Sub
+
     Private Sub Boton_f2()
         Dim Formulario_open1 As New Formulario_025()
         Formulario_open1.ShowDialog()
@@ -59,6 +70,18 @@ Public Class Formulario_022
         Dim Formulario_open1 As New Formulario_202()
         Formulario_open1.ShowDialog()
     End Sub
+    Private Sub Boton_f6()
+        Dim Formulario_open1 As New Formulario_042()
+        Formulario_open1.ShowDialog()
+    End Sub
+    Private Sub Boton_f7()
+        Dim Formulario_open1 As New Formulario_029(1)
+        Formulario_open1.ShowDialog()
+    End Sub
+    Private Sub Boton_f8()
+        Dim Formulario_open1 As New Formulario_029(2)
+        Formulario_open1.ShowDialog()
+    End Sub
     Private Sub Boton_f12()
         Me.Close()
     End Sub
@@ -66,11 +89,6 @@ Public Class Formulario_022
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Call Boton_f12()
     End Sub
-
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Call Boton_f1()
-    End Sub
-
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Call Boton_f2()
     End Sub
@@ -85,5 +103,22 @@ Public Class Formulario_022
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
         Call Boton_f5()
+    End Sub
+
+    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
+        Call Boton_f6()
+    End Sub
+
+    Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
+        Call Boton_f7
+    End Sub
+
+    Private Sub Button10_Click(sender As Object, e As EventArgs) Handles Button10.Click
+        Call Boton_f8()
+
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Call Boton_f1()
     End Sub
 End Class

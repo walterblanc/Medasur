@@ -1,22 +1,9 @@
 ﻿Imports System.Data.OleDb
 Imports System.Data.SqlClient
-Imports System.IO.File
-Imports System.Data.Common
-Imports System
-Imports System.IO
-Imports System.Data
-Imports System.Text
-Imports System.Windows.Forms.Binding
-Imports System.Data.OleDb.OleDbDataReader
-Imports System.Data.OleDb.OleDbDataAdapter
-Imports Microsoft.VisualBasic.FileSystem
-Imports Microsoft.VisualBasic
-Imports System.Drawing
-Imports System.Windows.Forms
-
+Imports System.Net.NetworkInformation
 
 Module procedimientos_comunes
- 
+
     Public rsv_Usuario As Double
     Public rsv_Servidor As String
     Public rsv_Database As String
@@ -34,7 +21,7 @@ Module procedimientos_comunes
 
     Public rsv_Impresora_Termica As String = ""
     Public rsv_Impresora_Defecto As String = ""
-    Public rsv_NombreModulo As String = "Maxi Express. Gestión de Venta"
+    Public rsv_NombreModulo As String = "Secretaría de Cultura. Gob. de La Pampa. Gestión de Venta"
     Public rsv_Seleccion_String As String = ""
     Public rsv_Nombre_Empresa As String = ""
 
@@ -435,7 +422,7 @@ Module procedimientos_comunes
             Dim drTemp As OleDbDataReader = cmdTemp.ExecuteReader
             If drTemp.HasRows Then 'Tiene filas
                 If drTemp.Read = True Then
-                    Param_1 = drTemp("Detalle").ToString()
+                    Param_1 = drTemp("RazonComercial").ToString()
                     Param_2 = drTemp("RazonComercial").ToString()
                     Param_3 = drTemp("Domicilio").ToString()
 
@@ -1253,7 +1240,7 @@ Module procedimientos_comunes
         Exit Function
     End Function
 
-    Public Sub buscarCombo(ByRef Lista As ComboBox, _
+    Public Sub buscarCombo(ByRef Lista As ComboBox,
                            ByVal IdentificadorText As String)
 
         For Each vdp As ValueDescriptionPair In Lista.Items
@@ -1263,7 +1250,174 @@ Module procedimientos_comunes
             End If
         Next
     End Sub
+    Public Sub Eliminar_Remito(ByVal T As Byte, ByVal x As Long)
+        Try
+            Dim Conexion As String = "Provider=SQLOLEDB;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
 
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim j1 As Integer
+            Dim j2 As String
+            Dim j3 As String
+
+            j1 = m2_nro_usuario
+
+            Dim fechaHoy As String
+            fechaHoy = Today.ToString
+            j2 = FormatDateTime(fechaHoy, DateFormat.ShortDate)
+            j3 = TimeOfDay.ToString("hh:mm:ss")
+
+            Dim c1 As Byte = 0
+            Dim c2 As Byte = 0
+            Dim c3 As Byte = 0
+
+            Dim InsSql As String = ""
+            If T = 1 Then
+                InsSql = "Update Express_RemitoEntrada SET Estado=9,FechaBaja='" & j2 & "',UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "' WHERE Remito= " & x & " And Estado=0"
+            End If
+            If T = 2 Then
+                InsSql = "Update Express_RemitoSalida SET Estado=9,FechaBaja='" & j2 & "',UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "' WHERE Remito= " & x & " And Estado=0"
+            End If
+
+            Dim cmdActualizar As New OleDbCommand(InsSql, ConSql)
+            cmdActualizar.ExecuteNonQuery()
+            cmdActualizar.Dispose()
+
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+    End Sub
+    Public Sub Cerrar_Remito_Entrada(ByVal T As Byte, ByVal xRemito As Long)
+        Try
+            Dim Conexion As String = "Provider=SQLOLEDB;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim j1 As Integer
+            Dim j2 As String
+            Dim j3 As String
+
+            j1 = m2_nro_usuario
+
+            Dim fechaHoy As String
+            fechaHoy = Today.ToString
+            j2 = FormatDateTime(fechaHoy, DateFormat.ShortDate)
+            j3 = TimeOfDay.ToString("hh:mm:ss")
+
+            Dim c1 As Byte = 0
+            Dim c2 As Byte = 0
+            Dim c3 As Byte = 0
+
+            Dim InsSql As String = ""
+            If T = 1 Then
+                InsSql = "Update Express_RemitoEntrada SET Cerrado=1,FechaCierre='" & j2 & "',UsuarioCierre=" & j1 & ",HoraCierre='" & j3 & "' WHERE Remito= " & xRemito & " And Estado=0"
+            End If
+            If T = 2 Then
+                InsSql = "Update Express_RemitoSalida SET Cerrado=1,FechaCierre='" & j2 & "',UsuarioCierre=" & j1 & ",HoraCierre='" & j3 & "' WHERE Remito= " & xRemito & " And Estado=0"
+            End If
+
+            Dim cmdActualizar As New OleDbCommand(InsSql, ConSql)
+            cmdActualizar.ExecuteNonQuery()
+            cmdActualizar.Dispose()
+
+            If T = 1 Then
+                Incrementar_Cantidades(xRemito)
+            End If
+            If T = 2 Then
+                Decrementar_Cantidades(xRemito)
+            End If
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+    End Sub
+    Private Sub Incrementar_Cantidades(ByVal xRemito As Long)
+        Try
+            Dim Sql As String = "UPDATE P
+                                    SET P.Cantidad = P.Cantidad + E.Cantidad
+                                 FROM Express_Productos P
+                                    INNER JOIN (
+                                    SELECT Codigo, Cantidad FROM Express_RemitoEntrada WHERE Estado = 0 AND Cerrado = 1 AND Remito = " & xRemito & ") AS E ON P.CodBarr = E.Codigo;"
+
+            Dim Conexion As String = "Provider=SQLOLEDB;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim cmdActualizar As New OleDbCommand(Sql, ConSql)
+            cmdActualizar.ExecuteNonQuery()
+            cmdActualizar.Dispose()
+
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+    End Sub
+    Private Sub Decrementar_Cantidades(ByVal xRemito As Long)
+        Try
+            Dim Sql As String = "UPDATE P
+                                    SET P.Cantidad = P.Cantidad - E.Cantidad
+                                 FROM Express_Productos P
+                                    INNER JOIN (
+                                    SELECT Codigo, Cantidad FROM Express_RemitoSalida WHERE Estado = 0 AND Cerrado = 1 AND Remito = " & xRemito & ") AS E ON P.CodBarr = E.Codigo;"
+
+            Dim Conexion As String = "Provider=SQLOLEDB;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim cmdActualizar As New OleDbCommand(Sql, ConSql)
+            cmdActualizar.ExecuteNonQuery()
+            cmdActualizar.Dispose()
+
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+    End Sub
+    Public Sub IncrementarDecrementarStock(ByVal TipComp As Byte, ByVal Codigo As String, ByVal Cantidad As Double)
+
+        Dim CodigoNumerico As Long = Val(Codigo)
+
+        Try
+
+            Dim Sql As String = ""
+
+            If TipComp = 3 Then
+                Sql = "Update Express_Productos SET Cantidad = Cantidad + " & Cantidad & " WHERE ID = " & CodigoNumerico & " "
+            Else
+                Sql = "Update Express_Productos SET Cantidad = Cantidad - " & Cantidad & " WHERE ID = " & CodigoNumerico & " "
+            End If
+
+            Dim Conexion As String = "Provider=SQLOLEDB;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim cmdActualizar As New OleDbCommand(Sql, ConSql)
+            If (cmdActualizar.ExecuteNonQuery() < 1) Then
+                MessageBox.Show("      No se actualizó Stock    ", rsv_NombreModulo, MessageBoxButtons.OK)
+            End If
+            cmdActualizar.Dispose()
+
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End Try
+
+    End Sub
     Public Function encriptarDesencriptar(ByVal Word As String, ByVal Key As String,
                       ByVal Mode As Boolean) As String
         Dim w As Long
@@ -1312,25 +1466,37 @@ Module procedimientos_comunes
     '
     ' Procedimientos Sistema
     '
-    Public Function isOnline() As Boolean
-        Dim r As Boolean = False
-        Dim Url As New System.Uri("http://www.google.com.ar")
-        Dim oWebReq As System.Net.WebRequest
-        oWebReq = System.Net.WebRequest.Create(Url)
-        Dim oResp As System.Net.WebResponse
-        Try
-            oResp = oWebReq.GetResponse
-            oResp.Close()
-            oWebReq = Nothing
-            r = True
-        Catch ex As Exception
-            r = False
-            oWebReq = Nothing
-        Finally
-            isOnline = r
+    'Public Function isOnline() As Boolean
+    '    Dim r As Boolean = False
+    '    Dim Url As New System.Uri("http://www.google.com.ar")
+    '    Dim oWebReq As System.Net.WebRequest
+    '    oWebReq = System.Net.WebRequest.Create(Url)
+    '    Dim oResp As System.Net.WebResponse
+    '    Try
+    '        oResp = oWebReq.GetResponse
+    '        oResp.Close()
+    '        oWebReq = Nothing
+    '        r = True
+    '    Catch ex As Exception
+    '        r = False
+    '        oWebReq = Nothing
+    '    Finally
+    '        isOnline = r
 
+    '    End Try
+    'End Function
+
+    Public Function IsOnline() As Boolean
+        Try
+            Dim ping As New Ping()
+            Dim reply As PingReply = ping.Send("8.8.8.8", 1000) ' Google DNS con timeout 1s
+
+            Return reply.Status = IPStatus.Success
+        Catch
+            Return False
         End Try
     End Function
+
     Public Function Retorna_Numero_Formateado(ByVal xValor As String) As String
         Dim x As String = "0.00"
         If xValor.Trim <> "" Then

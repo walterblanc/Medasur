@@ -156,6 +156,32 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ReportesComunes.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Estructuras\ResumenPago.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResumenPago.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Estructuras\ResumenPago.vb">
+      <DependentUpon>ResumenPago.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_003.designer.vb">
+      <DependentUpon>Formulario_003.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_003.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formulario_031.Designer.vb">
+      <DependentUpon>Formulario_031.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_031.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formulario_032.designer.vb">
+      <DependentUpon>Formulario_032.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_032.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Formularios\Formulario_028.designer.vb">
       <DependentUpon>Formulario_028.vb</DependentUpon>
     </Compile>
@@ -166,12 +192,6 @@
       <DependentUpon>Formulario_027.vb</DependentUpon>
     </Compile>
     <Compile Include="Formularios\Formulario_027.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Formularios\Formulario_026.Designer.vb">
-      <DependentUpon>Formulario_026.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Formularios\Formulario_026.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\Formulario_025.designer.vb">
@@ -196,6 +216,12 @@
       <DependentUpon>Formulario_022.vb</DependentUpon>
     </Compile>
     <Compile Include="Formularios\Formulario_022.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formulario_042.designer.vb">
+      <DependentUpon>Formulario_042.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_042.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\Formulario_088.Designer.vb">
@@ -300,10 +326,10 @@
     <Compile Include="Formularios\Formulario_004.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Formularios\Formulario_003.Designer.vb">
-      <DependentUpon>Formulario_003.vb</DependentUpon>
+    <Compile Include="Formularios\Formulario_019.Designer.vb">
+      <DependentUpon>Formulario_019.vb</DependentUpon>
     </Compile>
-    <Compile Include="Formularios\Formulario_003.vb">
+    <Compile Include="Formularios\Formulario_019.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\Formulario_020.designer.vb">
@@ -366,14 +392,34 @@
     <Compile Include="Formularios\Formulario_000.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Formularios\Formulario_029.designer.vb">
+      <DependentUpon>Formulario_029.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_029.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Formulario_030.designer.vb">
+      <DependentUpon>Formulario_030.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_030.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Modulos\ClienteLoginCms.vb" />
+    <Compile Include="Formularios\Formulario_043.designer.vb">
+      <DependentUpon>Formulario_043.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Formulario_043.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Modulos\Ordenar_Listview.vb" />
     <Compile Include="Modulos\procedimientos_almacenados.vb" />
     <Compile Include="Modulos\procedimientos_comandos.vb" />
+    <Compile Include="Modulos\procedimientos_excel_spire.vb" />
     <Compile Include="Modulos\procedimientos_factura_electronica.vb" />
     <Compile Include="Modulos\procedimientos_comunes.vb" />
     <Compile Include="Modulos\procedimientos_genera_qr.vb" />
     <Compile Include="Modulos\procedimientos_mail.vb" />
+    <Compile Include="Modulos\Reportes_Remitos.vb" />
     <Compile Include="Modulos\reportes_clientes.vb" />
     <Compile Include="Modulos\reportes_comprobantes.vb" />
     <Compile Include="Modulos\reportes_presupuestos.vb" />
@@ -418,10 +464,22 @@
       <DependentUpon>CrComprobantesB_Ticket.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reportes\CrResumenPago.vb">
+      <DependentUpon>CrResumenPago.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reportes\CrComprobantesB_Ticket_Reducido.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>CrComprobantesB_Ticket_Reducido.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reportes\CrRemito.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CrRemito.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reportes\CrReporte4.vb">
@@ -444,12 +502,6 @@
     </Compile>
     <Compile Include="Reportes\CrTicketSimple.vb">
       <DependentUpon>CrTicketSimple.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reportes\CrPresupuestos_09.vb">
-      <DependentUpon>CrPresupuestos_09.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <SubType>Component</SubType>
@@ -491,15 +543,21 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Formularios\Formulario_003.resx">
+      <DependentUpon>Formulario_003.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_031.resx">
+      <DependentUpon>Formulario_031.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_032.resx">
+      <DependentUpon>Formulario_032.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_028.resx">
       <DependentUpon>Formulario_028.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_027.resx">
       <DependentUpon>Formulario_027.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Formularios\Formulario_026.resx">
-      <DependentUpon>Formulario_026.vb</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_025.resx">
       <DependentUpon>Formulario_025.vb</DependentUpon>
@@ -512,6 +570,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_022.resx">
       <DependentUpon>Formulario_022.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_042.resx">
+      <DependentUpon>Formulario_042.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_088.resx">
       <DependentUpon>Formulario_088.vb</DependentUpon>
@@ -572,8 +633,8 @@
     <EmbeddedResource Include="Formularios\Formulario_004.resx">
       <DependentUpon>Formulario_004.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Formularios\Formulario_003.resx">
-      <DependentUpon>Formulario_003.vb</DependentUpon>
+    <EmbeddedResource Include="Formularios\Formulario_019.resx">
+      <DependentUpon>Formulario_019.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Formulario_020.resx">
       <DependentUpon>Formulario_020.vb</DependentUpon>
@@ -606,6 +667,15 @@
       <DependentUpon>Formulario_000.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_029.resx">
+      <DependentUpon>Formulario_029.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_030.resx">
+      <DependentUpon>Formulario_030.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Formulario_043.resx">
+      <DependentUpon>Formulario_043.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
@@ -628,9 +698,17 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CrComprobantesB_Ticket.vb</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reportes\CrResumenPago.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrResumenPago.vb</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reportes\CrComprobantesB_Ticket_Reducido.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CrComprobantesB_Ticket_Reducido.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reportes\CrRemito.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrRemito.vb</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reportes\CrReporte4.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -647,10 +725,6 @@
     <EmbeddedResource Include="Reportes\CrTicketSimple.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CrTicketSimple.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reportes\CrPresupuestos_09.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>CrPresupuestos_09.vb</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reportes\CrPresupuestos.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -692,6 +766,17 @@
     </None>
     <None Include="Estructuras\ReportesComunes.xss">
       <DependentUpon>ReportesComunes.xsd</DependentUpon>
+    </None>
+    <None Include="Estructuras\ResumenPago.xsc">
+      <DependentUpon>ResumenPago.xsd</DependentUpon>
+    </None>
+    <None Include="Estructuras\ResumenPago.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ResumenPago.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Estructuras\ResumenPago.xss">
+      <DependentUpon>ResumenPago.xsd</DependentUpon>
     </None>
     <None Include="My Project\app.manifest" />
     <None Include="My Project\Application.myapp">
@@ -810,6 +895,7 @@
   <ItemGroup>
     <Content Include="origin_logo_icon_248277.ico" />
     <None Include="Resources\Pago Efectivo.png" />
+    <None Include="Resources\LOGO.jpg" />
     <Content Include="simbolo.ico" />
   </ItemGroup>
   <ItemGroup>

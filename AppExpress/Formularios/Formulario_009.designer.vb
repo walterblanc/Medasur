@@ -25,6 +25,9 @@ Partial Class Formulario_009
         Me.Label21 = New System.Windows.Forms.Label()
         Me.TextBox17 = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.TextBox11 = New System.Windows.Forms.TextBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -51,7 +54,6 @@ Partial Class Formulario_009
         Me.TextBox3 = New System.Windows.Forms.TextBox()
         Me.Label18 = New System.Windows.Forms.Label()
         Me.Label100 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -75,6 +77,8 @@ Partial Class Formulario_009
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.TextBox11)
+        Me.GroupBox1.Controls.Add(Me.Label11)
         Me.GroupBox1.Controls.Add(Me.Label10)
         Me.GroupBox1.Controls.Add(Me.Button5)
         Me.GroupBox1.Controls.Add(Me.Button4)
@@ -110,14 +114,45 @@ Partial Class Formulario_009
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = " Producto. "
         '
+        'TextBox11
+        '
+        Me.TextBox11.Enabled = False
+        Me.TextBox11.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox11.Location = New System.Drawing.Point(602, 142)
+        Me.TextBox11.MaxLength = 10
+        Me.TextBox11.Name = "TextBox11"
+        Me.TextBox11.Size = New System.Drawing.Size(90, 21)
+        Me.TextBox11.TabIndex = 7
+        Me.TextBox11.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.Location = New System.Drawing.Point(599, 126)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(58, 13)
+        Me.Label11.TabIndex = 214
+        Me.Label11.Text = "Existencia."
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.DarkRed
+        Me.Label10.Location = New System.Drawing.Point(830, 23)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(76, 16)
+        Me.Label10.TabIndex = 212
+        Me.Label10.Text = "Modalidad."
+        '
         'Button5
         '
         Me.Button5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button5.Location = New System.Drawing.Point(201, 342)
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(170, 32)
-        Me.Button5.TabIndex = 211
-        Me.Button5.Text = "F4: Sub Rubros."
+        Me.Button5.TabIndex = 16
+        Me.Button5.Text = "F4: Rubros."
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button4
@@ -126,8 +161,8 @@ Partial Class Formulario_009
         Me.Button4.Location = New System.Drawing.Point(22, 342)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(170, 32)
-        Me.Button4.TabIndex = 210
-        Me.Button4.Text = "F3:  Rubros."
+        Me.Button4.TabIndex = 15
+        Me.Button4.Text = "F3:  Autores,"
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Label9
@@ -154,7 +189,7 @@ Partial Class Formulario_009
         Me.Button3.Location = New System.Drawing.Point(833, 191)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(170, 32)
-        Me.Button3.TabIndex = 13
+        Me.Button3.TabIndex = 14
         Me.Button3.Text = "F12: Salir."
         Me.Button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button3.UseVisualStyleBackColor = True
@@ -165,7 +200,7 @@ Partial Class Formulario_009
         Me.Button1.Location = New System.Drawing.Point(833, 126)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(170, 32)
-        Me.Button1.TabIndex = 12
+        Me.Button1.TabIndex = 13
         Me.Button1.Text = "F2: Baja."
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button1.UseVisualStyleBackColor = True
@@ -176,7 +211,7 @@ Partial Class Formulario_009
         Me.Button2.Location = New System.Drawing.Point(833, 84)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(170, 32)
-        Me.Button2.TabIndex = 11
+        Me.Button2.TabIndex = 12
         Me.Button2.Text = "F1: Actualizar."
         Me.Button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button2.UseVisualStyleBackColor = True
@@ -198,7 +233,7 @@ Partial Class Formulario_009
         Me.TextBox9.MaxLength = 100
         Me.TextBox9.Name = "TextBox9"
         Me.TextBox9.Size = New System.Drawing.Size(450, 21)
-        Me.TextBox9.TabIndex = 10
+        Me.TextBox9.TabIndex = 11
         '
         'TextBox8
         '
@@ -207,16 +242,16 @@ Partial Class Formulario_009
         Me.TextBox8.MaxLength = 4
         Me.TextBox8.Name = "TextBox8"
         Me.TextBox8.Size = New System.Drawing.Size(59, 21)
-        Me.TextBox8.TabIndex = 9
+        Me.TextBox8.TabIndex = 10
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Location = New System.Drawing.Point(19, 252)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(61, 13)
+        Me.Label7.Size = New System.Drawing.Size(39, 13)
         Me.Label7.TabIndex = 188
-        Me.Label7.Text = "Sub Rubro."
+        Me.Label7.Text = "Rubro."
         '
         'Label6
         '
@@ -235,7 +270,7 @@ Partial Class Formulario_009
         Me.TextBox7.MaxLength = 100
         Me.TextBox7.Name = "TextBox7"
         Me.TextBox7.Size = New System.Drawing.Size(450, 21)
-        Me.TextBox7.TabIndex = 8
+        Me.TextBox7.TabIndex = 9
         '
         'TextBox6
         '
@@ -244,16 +279,16 @@ Partial Class Formulario_009
         Me.TextBox6.MaxLength = 4
         Me.TextBox6.Name = "TextBox6"
         Me.TextBox6.Size = New System.Drawing.Size(59, 21)
-        Me.TextBox6.TabIndex = 7
+        Me.TextBox6.TabIndex = 8
         '
         'Label5
         '
         Me.Label5.AutoSize = True
         Me.Label5.Location = New System.Drawing.Point(19, 191)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(39, 13)
+        Me.Label5.Size = New System.Drawing.Size(35, 13)
         Me.Label5.TabIndex = 184
-        Me.Label5.Text = "Rubro."
+        Me.Label5.Text = "Autor."
         '
         'TextBox5
         '
@@ -359,17 +394,6 @@ Partial Class Formulario_009
         Me.Label100.TabIndex = 138
         Me.Label100.Text = "MyForms"
         '
-        'Label10
-        '
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.DarkRed
-        Me.Label10.Location = New System.Drawing.Point(830, 23)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(76, 16)
-        Me.Label10.TabIndex = 212
-        Me.Label10.Text = "Modalidad."
-        '
         'Formulario_009
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -420,4 +444,6 @@ Partial Class Formulario_009
     Friend WithEvents Button5 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents Label10 As Label
+    Friend WithEvents TextBox11 As TextBox
+    Friend WithEvents Label11 As Label
 End Class

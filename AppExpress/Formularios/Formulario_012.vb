@@ -2,19 +2,9 @@
 
 Public Class Formulario_012
 
-    Dim reser_Tipo As Byte = 0
-    Public Sub New(ByVal v_Id As Byte)
-        InitializeComponent()
-        reser_Tipo = v_Id
-    End Sub
     Private Sub Formulario_012_Load(sender As Object, e As EventArgs) Handles Me.Load
         Label100.Text = System.Reflection.MethodBase.GetCurrentMethod().DeclaringType.Name
-
-        If reser_Tipo = 1 Then
-            Label1.Text = "Rubros"
-        Else
-            Label1.Text = "SubRubros"
-        End If
+        Label1.Text = "Rubros"
 
         inicializar_formulario()
     End Sub
@@ -45,10 +35,6 @@ Public Class Formulario_012
             End If
 
             Dim InsSql As String = "Select * from Express_Rubros WHERE Estado=0 Order by Detalle "
-
-            If reser_Tipo = 2 Then
-                InsSql = "Select * from Express_SubRubros WHERE Estado=0 Order by Detalle "
-            End If
 
             Dim cmdRecordSet As New OleDbCommand(InsSql, ConSql)
             Dim drRecordSet As OleDbDataReader = cmdRecordSet.ExecuteReader

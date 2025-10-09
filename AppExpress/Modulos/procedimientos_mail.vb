@@ -7,11 +7,13 @@ Imports System.Data.SqlClient
 Imports System.Net
 
 
-'Correo
-'laesperanzaenvios@gmail.com
-'Berrios1234
-'rqnkumgebqkokkes
+'artepropiolapampa@gmail.com
+'Artepropio2025
 
+'camilomercado25@gmail.com
+
+'Contraseñas de aplicación
+'kwco tssk khga gshm
 
 Module procedimientos_mail
     Private Declare Function IsNetworkAlive Lib "SENSAPI.DLL" (ByRef lpdwFlags As Long) As Long

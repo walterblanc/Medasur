@@ -84,7 +84,7 @@ Public Class Formulario_013
         End If
 
         If TextBox6.Text.Trim = "" And TextBox8.Text.Trim = "" Then
-            MessageBox.Show("Debe especificar Rubro o SubRubro  !!!", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            MessageBox.Show("Debe especificar Rubro  !!!", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
 
@@ -106,15 +106,15 @@ Public Class Formulario_013
         If RadioButton1.Checked = True Then
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET Costo = (Costo + (Costo * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " AND Rubro=" & v2 & ""
             End If
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim = "" Then
                 Sql = "Update Express_Productos SET Costo = (Costo + (Costo * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " "
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " "
             End If
             If TextBox6.Text.Trim = "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET Costo = (Costo + (Costo * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v2 & ""
             End If
 
             If ejecucion_comando_sql(Sql) = 0 Then
@@ -124,15 +124,15 @@ Public Class Formulario_013
 
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Costo + (Costo * Ganan/100))  "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " AND Rubro=" & v2 & ""
             End If
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim = "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Costo + (Costo * Ganan/100))  "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " "
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " "
             End If
             If TextBox6.Text.Trim = "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Costo + (Costo * Ganan/100))   "
-                Sql = Sql & "WHERE Estado=0 AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v2 & ""
             End If
 
             If ejecucion_comando_sql(Sql) = 0 Then
@@ -145,15 +145,15 @@ Public Class Formulario_013
         If RadioButton2.Checked = True Then
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Precio + (Precio * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " AND Rubro=" & v2 & ""
             End If
             If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim = "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Precio + (Precio * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " "
+                Sql = Sql & "WHERE Estado=0 AND Autor=" & v1 & " "
             End If
             If TextBox6.Text.Trim = "" And TextBox8.Text.Trim <> "" Then
                 Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = (Precio + (Precio * " & v3 & "/100)) "
-                Sql = Sql & "WHERE Estado=0 AND SubRubro=" & v2 & ""
+                Sql = Sql & "WHERE Estado=0 AND Rubro=" & v2 & ""
             End If
 
             If ejecucion_comando_sql(Sql) = 0 Then
@@ -163,27 +163,7 @@ Public Class Formulario_013
 
         End If
 
-
-        'If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim <> "" Then
-        '    Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = ((Costo + (Costo * Ganan/100))  + ((Costo + (Costo * Ganan/100))  * " & v3 & "/100)) "
-        '    Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " AND SubRubro=" & v2 & ""
-        'End If
-        'If TextBox6.Text.Trim <> "" And TextBox8.Text.Trim = "" Then
-        '    Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = ((Costo + (Costo * Ganan/100))  + ((Costo + (Costo * Ganan/100))  * " & v3 & "/100)) "
-        '    Sql = Sql & "WHERE Estado=0 AND Rubro=" & v1 & " "
-        'End If
-        'If TextBox6.Text.Trim = "" And TextBox8.Text.Trim <> "" Then
-        '    Sql = "Update Express_Productos SET PrecioAnterior=Precio,UltPrecio='" & j2 & "',Precio = ((Costo + (Costo * Ganan/100))  + ((Costo + (Costo * Ganan/100))  * " & v3 & "/100)) "
-        '    Sql = Sql & "WHERE Estado=0 AND SubRubro=" & v2 & ""
-        'End If
-
-        'If ejecucion_comando_sql(Sql) = 0 Then
-        '    MessageBox.Show("Ha ocurrido un error al intentar Actualizar Productos !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        '    Exit Sub
-        'End If
-
         MessageBox.Show("Procedimiento finalizado ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
-
 
         Me.Close()
 
@@ -209,14 +189,12 @@ Public Class Formulario_013
         If e.KeyCode = Keys.F3 Then
             Call ConsultaRubro()
         End If
-        If e.KeyCode = Keys.F4 Then
-            Call ConsultaSubRubro()
-        End If
+
         If e.KeyCode = Keys.F12 Or e.KeyCode = Keys.Escape Then
             Call boton_salir()
         End If
     End Sub
-    Private Function Retorna_Nombre_Rubro(ByVal X As Integer, ByVal T As Byte) As String
+    Private Function Retorna_Nombre_Rubro(ByVal X As Integer) As String
         Dim r As String = ""
         If X = 0 Then
             Retorna_Nombre_Rubro = r
@@ -229,13 +207,7 @@ Public Class Formulario_013
                 ConSql.Open()
             End If
 
-            Dim Sql As String = ""
-            If T = 1 Then
-                Sql = "Select * From Express_Rubros WHERE Id= " & X & ""
-            End If
-            If T = 2 Then
-                Sql = "Select * From Express_SubRubros WHERE Id= " & X & ""
-            End If
+            Dim Sql As String = "Select * From Express_Rubros WHERE Id= " & X & ""
 
             Dim cmdTemp As New OleDbCommand(Sql, ConSql)
             Dim drTemp As OleDbDataReader = cmdTemp.ExecuteReader
@@ -253,48 +225,66 @@ Public Class Formulario_013
     End Function
 
     Private Sub TextBox6_Validated(sender As Object, e As EventArgs) Handles TextBox6.Validated
-
         If TextBox6.Text.Trim <> "" Then
-            TextBox7.Text = Retorna_Nombre_Rubro(Val(TextBox6.Text), 1)
+            TextBox7.Text = Retorna_Nombre_Autor(Val(TextBox6.Text))
         End If
-
     End Sub
+    Private Function Retorna_Nombre_Autor(ByVal X As Long) As String
+        Dim r As String = ""
+        Try
+            Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
 
+            Dim Sql As String = "Select * From Express_Autores WHERE Numero= " & X & " And Estado = 0 "
+            Dim cmdTemp As New OleDbCommand(Sql, ConSql)
+            Dim drTemp As OleDbDataReader = cmdTemp.ExecuteReader
+            If drTemp.HasRows Then 'Tiene filas
+                If drTemp.Read = True Then
+                    r = drTemp("Nombre").ToString()
+                End If
+            End If
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK)
+        Finally
+            Retorna_Nombre_Autor = r
+        End Try
+
+    End Function
 
     Private Sub TextBox8_Validated(sender As Object, e As EventArgs) Handles TextBox8.Validated
         If TextBox8.Text.Trim <> "" Then
-            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text), 2)
+            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text))
         End If
     End Sub
-
-
 
     Private Sub TextBox8_LostFocus(sender As Object, e As EventArgs) Handles TextBox8.LostFocus
         TextBox8.Text = TextBox8.Text.Trim.ToUpper
     End Sub
-
-
-
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        Call ConsultaRubro()
+        Call ConsultaAutor()
     End Sub
 
-    Private Sub ConsultaRubro()
+    Private Sub ConsultaAutor()
         rsv_Seleccion_String = ""
-        Dim Formulario_open1 As New Formulario_012(1)
+        Dim Formulario_open1 As New Formulario_031(1)
         Formulario_open1.ShowDialog()
         TextBox6.Text = rsv_Seleccion_String
-        TextBox7.Text = Retorna_Nombre_Rubro(Val(TextBox6.Text), 1)
+        TextBox7.Text = Retorna_Nombre_Autor(Val(TextBox6.Text))
     End Sub
-    Private Sub ConsultaSubRubro()
+    Private Sub ConsultaRubro()
         rsv_Seleccion_String = ""
-        Dim Formulario_open1 As New Formulario_012(2)
+        Dim Formulario_open1 As New Formulario_012()
         Formulario_open1.ShowDialog()
         TextBox8.Text = rsv_Seleccion_String
-        TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text), 2)
+        TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text))
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        Call ConsultaSubRubro()
+        Call ConsultaRubro()
     End Sub
+
+
 End Class

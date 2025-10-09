@@ -26,8 +26,8 @@ Public Class Formulario_007
                 .Columns.Add("Codigo", 120, HorizontalAlignment.Left)
                 .Columns.Add("Detalle", 380, HorizontalAlignment.Left)
                 .Columns.Add("Rubro", 200, HorizontalAlignment.Left)
-                .Columns.Add("SubRubro", 200, HorizontalAlignment.Left)
-                .Columns.Add("Alicuota", 120, HorizontalAlignment.Right)
+                .Columns.Add("Autor", 200, HorizontalAlignment.Left)
+                .Columns.Add("Existencia", 120, HorizontalAlignment.Right)
                 .Columns.Add("Precio", 120, HorizontalAlignment.Right)
                 .Refresh()
             End With
@@ -59,8 +59,8 @@ Public Class Formulario_007
                     Grilla.SubItems.Add(drRecordSet("CodBarr").ToString)
                     Grilla.SubItems.Add(drRecordSet("Detalle").ToString)
                     Grilla.SubItems.Add(drRecordSet("DetalleRubro").ToString)
-                    Grilla.SubItems.Add(drRecordSet("DetalleSubRubro").ToString)
-                    Grilla.SubItems.Add(FormatNumber(drRecordSet("Alicuota").ToString, 2))
+                    Grilla.SubItems.Add(drRecordSet("NombreAutor").ToString)
+                    Grilla.SubItems.Add(FormatNumber(drRecordSet("Cantidad").ToString, 2))
                     Grilla.SubItems.Add(FormatNumber(drRecordSet("Precio").ToString, 2))
                     ListView1.Items.Add(Grilla)
                 Loop
@@ -183,7 +183,7 @@ Public Class Formulario_007
 
         Dim xTit1 As String = "Confirmación de Eliminación de Producto."
         Dim xMsg1 As String = "Confirme con Seguridad la baja del producto !!!"
-        Dim FormularioX_open As New Formulario_003(xTit1, xMsg1)
+        Dim FormularioX_open As New Formulario_019(xTit1, xMsg1)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub

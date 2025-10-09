@@ -24,6 +24,8 @@ Partial Class Formulario_000
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Formulario_000))
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.TextBox10 = New System.Windows.Forms.TextBox()
+        Me.Label12 = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -59,18 +61,20 @@ Partial Class Formulario_000
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label100 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox10 = New System.Windows.Forms.PictureBox()
         Me.PictureBox9 = New System.Windows.Forms.PictureBox()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.Label12 = New System.Windows.Forms.Label()
+        Me.Button11 = New System.Windows.Forms.Button()
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox10, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox9, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GroupBox2
         '
+        Me.GroupBox2.Controls.Add(Me.Button11)
         Me.GroupBox2.Controls.Add(Me.TextBox10)
         Me.GroupBox2.Controls.Add(Me.Label12)
         Me.GroupBox2.Controls.Add(Me.Label11)
@@ -107,6 +111,28 @@ Partial Class Formulario_000
         Me.GroupBox2.TabIndex = 132
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = " Ticket."
+        '
+        'TextBox10
+        '
+        Me.TextBox10.Enabled = False
+        Me.TextBox10.Font = New System.Drawing.Font("Microsoft Sans Serif", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox10.ForeColor = System.Drawing.Color.Red
+        Me.TextBox10.Location = New System.Drawing.Point(1074, 209)
+        Me.TextBox10.Name = "TextBox10"
+        Me.TextBox10.Size = New System.Drawing.Size(255, 37)
+        Me.TextBox10.TabIndex = 165
+        Me.TextBox10.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
+        'Label12
+        '
+        Me.Label12.AutoSize = True
+        Me.Label12.Font = New System.Drawing.Font("Microsoft YaHei", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.DimGray
+        Me.Label12.Location = New System.Drawing.Point(1178, 184)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(55, 22)
+        Me.Label12.TabIndex = 164
+        Me.Label12.Text = "Items"
         '
         'Label11
         '
@@ -185,6 +211,8 @@ Partial Class Formulario_000
         '
         'TextBox9
         '
+        Me.TextBox9.BackColor = System.Drawing.SystemColors.Control
+        Me.TextBox9.Enabled = False
         Me.TextBox9.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TextBox9.Location = New System.Drawing.Point(663, 493)
         Me.TextBox9.MaxLength = 6
@@ -244,7 +272,7 @@ Partial Class Formulario_000
         Me.Button8.Name = "Button8"
         Me.Button8.Size = New System.Drawing.Size(281, 50)
         Me.Button8.TabIndex = 13
-        Me.Button8.Text = "F07:  Menú Administrativo."
+        Me.Button8.Text = "F08:  Menú Administrativo."
         Me.Button8.UseVisualStyleBackColor = True
         '
         'GroupBox1
@@ -295,7 +323,7 @@ Partial Class Formulario_000
         'TextBox11
         '
         Me.TextBox11.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox11.ForeColor = System.Drawing.Color.Red
+        Me.TextBox11.ForeColor = System.Drawing.Color.DarkRed
         Me.TextBox11.Location = New System.Drawing.Point(6, 48)
         Me.TextBox11.MaxLength = 11
         Me.TextBox11.Name = "TextBox11"
@@ -348,7 +376,7 @@ Partial Class Formulario_000
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(150, 24)
         Me.Button4.TabIndex = 7
-        Me.Button4.Text = "F11:  Limpiar."
+        Me.Button4.Text = "F11:  Inicializar."
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button3
@@ -473,6 +501,16 @@ Partial Class Formulario_000
         Me.Label100.TabIndex = 137
         Me.Label100.Text = "MyForms"
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), System.Drawing.Image)
+        Me.PictureBox1.Location = New System.Drawing.Point(1274, 12)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(34, 32)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 153
+        Me.PictureBox1.TabStop = False
+        '
         'PictureBox10
         '
         Me.PictureBox10.Enabled = False
@@ -495,33 +533,22 @@ Partial Class Formulario_000
         Me.PictureBox9.TabIndex = 151
         Me.PictureBox9.TabStop = False
         '
-        'TextBox10
+        'Button11
         '
-        Me.TextBox10.Enabled = False
-        Me.TextBox10.Font = New System.Drawing.Font("Microsoft Sans Serif", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox10.ForeColor = System.Drawing.Color.Red
-        Me.TextBox10.Location = New System.Drawing.Point(1074, 209)
-        Me.TextBox10.Name = "TextBox10"
-        Me.TextBox10.Size = New System.Drawing.Size(255, 37)
-        Me.TextBox10.TabIndex = 165
-        Me.TextBox10.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        '
-        'Label12
-        '
-        Me.Label12.AutoSize = True
-        Me.Label12.Font = New System.Drawing.Font("Microsoft YaHei", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.DimGray
-        Me.Label12.Location = New System.Drawing.Point(1178, 184)
-        Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(55, 22)
-        Me.Label12.TabIndex = 164
-        Me.Label12.Text = "Items"
+        Me.Button11.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button11.Location = New System.Drawing.Point(400, 561)
+        Me.Button11.Name = "Button11"
+        Me.Button11.Size = New System.Drawing.Size(125, 50)
+        Me.Button11.TabIndex = 166
+        Me.Button11.Text = "F7: Autores,"
+        Me.Button11.UseVisualStyleBackColor = True
         '
         'Formulario_000
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1432, 718)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.PictureBox10)
         Me.Controls.Add(Me.PictureBox9)
         Me.Controls.Add(Me.Label100)
@@ -538,6 +565,7 @@ Partial Class Formulario_000
         Me.GroupBox2.PerformLayout()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox10, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox9, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
@@ -584,4 +612,6 @@ Partial Class Formulario_000
     Friend WithEvents Label3 As Label
     Friend WithEvents TextBox10 As TextBox
     Friend WithEvents Label12 As Label
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Button11 As Button
 End Class

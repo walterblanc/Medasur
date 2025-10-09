@@ -99,7 +99,7 @@ Partial Class Formulario_016
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(125, 24)
         Me.Button4.TabIndex = 191
-        Me.Button4.Text = "F11:  Limpiar."
+        Me.Button4.Text = "F11:  Inicializar."
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button3
@@ -171,7 +171,7 @@ Partial Class Formulario_016
         Me.Controls.Add(Me.GroupBox2)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.Margin = New System.Windows.Forms.Padding(2)
         Me.Name = "Formulario_016"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Form_001"

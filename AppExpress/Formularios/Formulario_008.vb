@@ -34,7 +34,7 @@
         Formulario_open1.ShowDialog()
     End Sub
     Private Sub Boton_f3()
-        Dim Formulario_open1 As New Formulario_021()
+        Dim Formulario_open1 As New Formulario_043()
         Formulario_open1.ShowDialog()
     End Sub
     Private Sub Boton_f4()

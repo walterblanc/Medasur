@@ -23,6 +23,8 @@ Partial Class Formulario_010
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
@@ -31,8 +33,6 @@ Partial Class Formulario_010
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label100 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.GroupBox2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -50,6 +50,23 @@ Partial Class Formulario_010
         Me.GroupBox2.Size = New System.Drawing.Size(1353, 607)
         Me.GroupBox2.TabIndex = 132
         Me.GroupBox2.TabStop = False
+        '
+        'Button4
+        '
+        Me.Button4.Location = New System.Drawing.Point(826, 493)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(125, 24)
+        Me.Button4.TabIndex = 207
+        Me.Button4.Text = "F11:  Limpiar."
+        Me.Button4.UseVisualStyleBackColor = True
+        '
+        'TextBox1
+        '
+        Me.TextBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox1.Location = New System.Drawing.Point(7, 491)
+        Me.TextBox1.Name = "TextBox1"
+        Me.TextBox1.Size = New System.Drawing.Size(813, 26)
+        Me.TextBox1.TabIndex = 206
         '
         'Button5
         '
@@ -129,23 +146,6 @@ Partial Class Formulario_010
         Me.Label100.Size = New System.Drawing.Size(49, 13)
         Me.Label100.TabIndex = 137
         Me.Label100.Text = "MyForms"
-        '
-        'Button4
-        '
-        Me.Button4.Location = New System.Drawing.Point(826, 493)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(125, 24)
-        Me.Button4.TabIndex = 207
-        Me.Button4.Text = "F11:  Limpiar."
-        Me.Button4.UseVisualStyleBackColor = True
-        '
-        'TextBox1
-        '
-        Me.TextBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(7, 491)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(813, 26)
-        Me.TextBox1.TabIndex = 206
         '
         'Formulario_010
         '

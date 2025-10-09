@@ -82,6 +82,8 @@ Public Class Formulario_088
         rsv_CpteAsoc_Pto3 = 0
         rsv_CpteAsoc_Nro3 = 0
 
+        Call cargar_combobox_con_parametros(ComboBox5, 10)
+
         Call cargar_puntos_venta()
 
         Call inicializa_Formulario()
@@ -118,9 +120,9 @@ Public Class Formulario_088
     End Sub
     Private Sub inicializa_Formulario()
         TextBox1.Text = "0.00" : TextBox5.Text = "0.00" : TextBox6.Text = "0.00"
-        TextBox7.Text = "0.00" : TextBox8.Text = "0.00" : TextBox9.Text = "0.00" : TextBox10.Text = "0.00"
+        TextBox7.Text = "0.00" : TextBox8.Text = "0.00" : TextBox9.Text = "0.00" : TextBox10.Text = "0.00" : TextBox12.Text = "0.00"
 
-        TextBox23.Text = "" : TextBox24.Text = "" : TextBox4.Text = ""
+        TextBox23.Text = "" : TextBox24.Text = "" : TextBox4.Text = "" : TextBox25.Text = ""
 
         TextBox14.Text = "1" : TextBox16.Text = "1" : TextBox20.Text = "1" : TextBox22.Text = "1"
 
@@ -142,17 +144,12 @@ Public Class Formulario_088
         If online_Afip = True Then
             PictureBox9.Visible = True
             PictureBox10.Visible = False
-
             PictureBox9.Location = New Point(1354, 12)
-
         Else
             PictureBox9.Visible = False
             PictureBox10.Visible = True
-
             PictureBox10.Location = New Point(1354, 12)
-
         End If
-
 
     End Sub
 
@@ -411,9 +408,34 @@ Public Class Formulario_088
             e.Handled = True
         End If
     End Sub
-
+    Private Sub TextBox12_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox12.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            SendKeys.Send("{TAB}")
+        End If
+        Dim KeyAscii As Short = CShort(Asc(e.KeyChar))
+        KeyAscii = CShort(SoloNumeros(KeyAscii))
+        If KeyAscii = 0 Then
+            e.Handled = True
+        End If
+    End Sub
+    Private Sub TextBox25_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox25.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            SendKeys.Send("{TAB}")
+        End If
+        Dim KeyAscii As Short = CShort(Asc(e.KeyChar))
+        KeyAscii = CShort(SoloNumeros(KeyAscii))
+        If KeyAscii = 0 Then
+            e.Handled = True
+        End If
+    End Sub
     Private Sub TextBox1_Validated(sender As Object, e As EventArgs) Handles TextBox1.Validated
         TextBox1.Text = Retorna_Numero_Formateado(TextBox1.Text.Trim)
+        Call Parcial_Imputado()
+    End Sub
+    Private Sub TextBox12_Validated(sender As Object, e As EventArgs) Handles TextBox12.Validated
+        TextBox12.Text = Retorna_Numero_Formateado(TextBox12.Text.Trim)
         Call Parcial_Imputado()
     End Sub
 
@@ -475,17 +497,6 @@ Public Class Formulario_088
         Call Boton_Comprobante(3)
     End Sub
 
-    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
-        Call Boton_Comprobante(5)
-    End Sub
-
-    Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        Call Boton_Comprobante(6)
-    End Sub
-
-    Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
-        Call Boton_Comprobante(7)
-    End Sub
     Private Sub Boton_Comprobante(ByVal x As Byte)
         Dim xTit As String = "Envío de Mail"
         Dim xMsg As String = "El mail especificado no cumple con las reglas correspondientes de nombre de correo !!!"
@@ -522,7 +533,7 @@ Public Class Formulario_088
 
         xTit = "Confirmación de Cierre de Venta"
         xMsg = "Confirme con Seguridad el proceso de venta !!!"
-        Dim FormularioX_open As New Formulario_003(xTit, xMsg)
+        Dim FormularioX_open As New Formulario_019(xTit, xMsg)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -771,7 +782,7 @@ Public Class Formulario_088
         Dim xMsg As String = ""
 
         Dim x1 As Double = 0 : Dim x3 As Double = 0 : Dim x4 As Double = 0
-        Dim x5 As Double = 0 : Dim x6 As Double = 0 : Dim x7 As Double = 0 : Dim x8 As Double = 0 : Dim x9 As Double = 0
+        Dim x5 As Double = 0 : Dim x6 As Double = 0 : Dim x7 As Double = 0 : Dim x8 As Double = 0 : Dim x9 As Double = 0 : Dim x10 As Double = 0
 
         x1 = Retornar_Numero_String(TextBox1.Text.Trim)
 
@@ -781,30 +792,39 @@ Public Class Formulario_088
         x6 = Retornar_Numero_String(TextBox8.Text.Trim)
         x7 = Retornar_Numero_String(TextBox9.Text.Trim)
         x8 = Retornar_Numero_String(TextBox10.Text.Trim)
+        x10 = Retornar_Numero_String(TextBox12.Text.Trim)
 
         x9 = Retornar_Numero_String(TextBox2.Text.Trim)
 
-        If (x1 + x3 + x4 + x5 + x6 + x7 + x8) <> x9 Then
+        If (x1 + x3 + x4 + x5 + x6 + x7 + x8 + x10) <> x9 Then
             xMsg = xMsg & "La Suma de los Pagos no es Coindidente que el Total" & vbCrLf
         End If
 
-        If x3 <> 0 And TextBox13.Text.Trim <> "" Then
+        If x3 <> 0 AndAlso TextBox13.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 1" & vbCrLf
         End If
-        If x4 <> 0 And TextBox15.Text.Trim <> "" Then
+        If x4 <> 0 AndAlso TextBox15.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 2" & vbCrLf
         End If
-        If x5 <> 0 And TextBox17.Text.Trim <> "" Then
+        If x5 <> 0 AndAlso TextBox17.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 3" & vbCrLf
         End If
-        If x6 <> 0 And TextBox18.Text.Trim <> "" Then
+        If x6 <> 0 AndAlso TextBox18.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 4" & vbCrLf
         End If
-        If x7 <> 0 And TextBox19.Text.Trim <> "" Then
+        If x7 <> 0 AndAlso TextBox19.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 5" & vbCrLf
         End If
-        If x8 <> 0 And TextBox21.Text.Trim <> "" Then
+        If x8 <> 0 AndAlso TextBox21.Text.Trim = "" Then
             xMsg = xMsg & "Debe especificar Número de Cupón para Tarjeta Nro 6" & vbCrLf
+        End If
+
+        If TextBox12.Text.Trim <> "" Then
+            If CDbl(TextBox12.Text.Trim) <> 0 Then
+                If TextBox25.Text.Trim = "" Then
+                    xMsg = xMsg & "Debe especificar Número de Transferencia para tipo de Pago " & vbCrLf
+                End If
+            End If
         End If
 
         If TextBox14.Text.Trim = "" Then
@@ -912,6 +932,10 @@ Public Class Formulario_088
             Dim x_51 As Byte = 0                          ' Cuotas 2
             Dim x_52 As Byte = 0                          ' Cuotas 3
             Dim x_53 As Byte = 0                          ' Cuotas 4
+
+            Dim x_90 As Integer = 0
+            Dim x_91 As Decimal = 0
+            Dim x_92 As Decimal = 0
 
             If TextBox5.Text.Trim <> "" Then
                 If CDbl(TextBox5.Text.Trim) <> 0 Then
@@ -1071,6 +1095,13 @@ Public Class Formulario_088
                 x155 = rsv_CpteAsoc_Nro3
             End If
 
+            If TextBox12.Text.Trim <> "" Then
+                If CDbl(TextBox12.Text.Trim) <> 0 Then
+                    x_90 = Val(ComboBox5.SelectedValue)
+                    x_91 = Math.Round(CDbl(TextBox12.Text.Trim), 2)
+                    x_92 = Math.Round(CDbl(TextBox25.Text.Trim), 0)
+                End If
+            End If
 
 
             Dim i As Integer = 0
@@ -1102,6 +1133,7 @@ Public Class Formulario_088
                     Sql = Sql & "AsocC_Cuit1,AsocC_Tipo1,AsocC_Letra1,AsocC_Pto1,AsocC_Nro1,"
                     Sql = Sql & "AsocC_Cuit2,AsocC_Tipo2,AsocC_Letra2,AsocC_Pto2,AsocC_Nro2,"
                     Sql = Sql & "AsocC_Cuit3,AsocC_Tipo3,AsocC_Letra3,AsocC_Pto3,AsocC_Nro3,"
+                    Sql = Sql & "NroBanco,ImpTrans,NroTrans,"
                     Sql = Sql & "UsuarioAlta,HoraAlta,FechaAlta) Values ("
                     Sql = Sql & "'" & x_1 & "'," & x_2 & ",'" & x_3 & "','" & x_4 & "'," & x_5 & "," & x_6 & ",'" & x_7 & "','" & x_8 & "','" & x_9 & "',"
                     Sql = Sql & "'" & x_10 & "','" & x_11 & "'," & x_12 & "," & x_13 & "," & x_14 & "," & x_15 & ",'" & x_16 & "','" & x_17 & "'," & x_18 & "," & x_19 & "," & x_20 & ","
@@ -1112,6 +1144,7 @@ Public Class Formulario_088
                     Sql = Sql & "'" & x131 & "','" & x132 & "','" & x133 & "','" & x134 & "','" & x135 & "',"
                     Sql = Sql & "'" & x141 & "','" & x142 & "','" & x143 & "','" & x144 & "','" & x145 & "',"
                     Sql = Sql & "'" & x151 & "','" & x152 & "','" & x153 & "','" & x154 & "','" & x155 & "',"
+                    Sql = Sql & "" & x_90 & "," & x_91 & "," & x_92 & ","
                     Sql = Sql & "" & j1 & ",'" & j2 & "','" & j3 & "')"
 
                 End If
@@ -1127,6 +1160,7 @@ Public Class Formulario_088
                     Sql = Sql & "AsocC_Cuit1,AsocC_Tipo1,AsocC_Letra1,AsocC_Pto1,AsocC_Nro1,"
                     Sql = Sql & "AsocC_Cuit2,AsocC_Tipo2,AsocC_Letra2,AsocC_Pto2,AsocC_Nro2,"
                     Sql = Sql & "AsocC_Cuit3,AsocC_Tipo3,AsocC_Letra3,AsocC_Pto3,AsocC_Nro3,"
+                    Sql = Sql & "NroBanco,ImpTrans,NroTrans,"
                     Sql = Sql & "UsuarioAlta,HoraAlta,FechaAlta) Values ("
                     Sql = Sql & "'" & x_1 & "'," & x_2 & ",'" & x_3 & "','" & x_4 & "'," & x_5 & "," & x_6 & ",'" & x_7 & "','" & x_8 & "','" & x_9 & "',"
                     Sql = Sql & "'" & x_10 & "','" & x_11 & "'," & x_12 & "," & x_13 & "," & x_14 & "," & x_15 & ",'" & x_16 & "','" & x_17 & "'," & x_18 & "," & x_19 & "," & x_20 & ","
@@ -1137,14 +1171,18 @@ Public Class Formulario_088
                     Sql = Sql & "'" & x131 & "','" & x132 & "','" & x133 & "','" & x134 & "','" & x135 & "',"
                     Sql = Sql & "'" & x141 & "','" & x142 & "','" & x143 & "','" & x144 & "','" & x145 & "',"
                     Sql = Sql & "'" & x151 & "','" & x152 & "','" & x153 & "','" & x154 & "','" & x155 & "',"
+                    Sql = Sql & "" & x_90 & "," & x_91 & "," & x_92 & ","
                     Sql = Sql & "" & j1 & ",'" & j2 & "','" & j3 & "')"
 
                 End If
 
-
                 Dim cmdActualizar As New OleDbCommand(Sql, ConSql)
                 cmdActualizar.ExecuteNonQuery()
                 cmdActualizar.Dispose()
+
+                If x_Pendiente = False Then
+                    IncrementarDecrementarStock(xTipo, x_16, x_18)
+                End If
 
             Next
 
@@ -1437,6 +1475,8 @@ Public Class Formulario_088
                 cmdActualizar.ExecuteNonQuery()
                 cmdActualizar.Dispose()
 
+                IncrementarDecrementarStock(x, x_16, x_18)
+
             Next
 
         Catch ex As Exception
@@ -1628,6 +1668,20 @@ Public Class Formulario_088
         End If
 
         If reser_posicion = 7 Then
+            TextBox1.Text = "0.00"
+            TextBox5.Text = "0.00"
+            TextBox6.Text = "0.00"
+            TextBox7.Text = "0.00"
+            TextBox8.Text = "0.00"
+            TextBox9.Text = "0.00"
+            TextBox10.Text = "0.00"
+            TextBox12.Text = TextBox2.Text.Trim
+            TextBox21.Select()
+            reser_posicion = reser_posicion + 1
+            Exit Sub
+        End If
+
+        If reser_posicion = 7 Then
             TextBox1.Text = TextBox2.Text.Trim
             TextBox5.Text = "0.00"
             TextBox6.Text = "0.00"
@@ -1635,6 +1689,7 @@ Public Class Formulario_088
             TextBox8.Text = "0.00"
             TextBox9.Text = "0.00"
             TextBox10.Text = "0.00"
+            TextBox12.Text = "0.00"
             TextBox1.Select()
             reser_posicion = 1
             Exit Sub
@@ -2057,6 +2112,7 @@ Public Class Formulario_088
         Dim p8 As Decimal = 0
         Dim p9 As Decimal = 0
         Dim p10 As Decimal = 0
+        Dim p11 As Decimal = 0
 
         If TextBox1.Text.Trim <> "" Then
             p1 = FormatNumber(CDbl(TextBox1.Text.Trim), 2)
@@ -2079,13 +2135,19 @@ Public Class Formulario_088
         If TextBox10.Text.Trim <> "" Then
             p10 = FormatNumber(CDbl(TextBox10.Text.Trim), 2)
         End If
-
-        Dim aux As Decimal = Math.Round(Total, 2) - Math.Round(p1 + p5 + p6 + p7 + p8 + p9 + p10, 2)
+        If TextBox12.Text.Trim <> "" Then
+            p11 = FormatNumber(CDbl(TextBox12.Text.Trim), 2)
+        End If
+        Dim aux As Decimal = Math.Round(Total, 2) - Math.Round(p1 + p5 + p6 + p7 + p8 + p9 + p10 + p11, 2)
 
         TextBox11.Text = FormatNumber(aux, 2)
     End Sub
 
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles TextBox1.TextChanged
+
+    End Sub
+
+    Private Sub TextBox7_TextChanged(sender As Object, e As EventArgs) Handles TextBox7.TextChanged
 
     End Sub
 End Class

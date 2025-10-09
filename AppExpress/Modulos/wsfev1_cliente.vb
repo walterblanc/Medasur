@@ -261,7 +261,7 @@ Module wsfev1_cliente
                 .MonCotizSpecified = True
                 .CanMisMonExt = "N"
                 .CondicionIVAReceptorId = Val(txt_CondicionIVAReceptorId)
-                '           .CondicionIVAReceptorIdSpecified = True
+                .CondicionIVAReceptorIdSpecified = True
             End With
 
             'Comprobantes Asociados Por Notas de Creditos y Notas de Debito

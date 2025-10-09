@@ -23,6 +23,8 @@ Partial Class Formulario_028
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
+        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
@@ -39,8 +41,6 @@ Partial Class Formulario_028
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label100 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -69,6 +69,30 @@ Partial Class Formulario_028
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = " Actualización de Precios. "
         '
+        'RadioButton2
+        '
+        Me.RadioButton2.AutoSize = True
+        Me.RadioButton2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadioButton2.Location = New System.Drawing.Point(268, 57)
+        Me.RadioButton2.Name = "RadioButton2"
+        Me.RadioButton2.Size = New System.Drawing.Size(220, 19)
+        Me.RadioButton2.TabIndex = 196
+        Me.RadioButton2.TabStop = True
+        Me.RadioButton2.Text = "Incremento desde precio final."
+        Me.RadioButton2.UseVisualStyleBackColor = True
+        '
+        'RadioButton1
+        '
+        Me.RadioButton1.AutoSize = True
+        Me.RadioButton1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RadioButton1.Location = New System.Drawing.Point(22, 57)
+        Me.RadioButton1.Name = "RadioButton1"
+        Me.RadioButton1.Size = New System.Drawing.Size(200, 19)
+        Me.RadioButton1.TabIndex = 195
+        Me.RadioButton1.TabStop = True
+        Me.RadioButton1.Text = "Incremento desde el Costo."
+        Me.RadioButton1.UseVisualStyleBackColor = True
+        '
         'Button4
         '
         Me.Button4.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -87,7 +111,7 @@ Partial Class Formulario_028
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(170, 32)
         Me.Button1.TabIndex = 191
-        Me.Button1.Text = "F3: Consulta Rubro."
+        Me.Button1.Text = "F3: Consulta Autor."
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button1.UseVisualStyleBackColor = True
         '
@@ -146,9 +170,9 @@ Partial Class Formulario_028
         Me.Label7.AutoSize = True
         Me.Label7.Location = New System.Drawing.Point(19, 299)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(61, 13)
+        Me.Label7.Size = New System.Drawing.Size(39, 13)
         Me.Label7.TabIndex = 188
-        Me.Label7.Text = "Sub Rubro."
+        Me.Label7.Text = "Rubro."
         '
         'Label6
         '
@@ -183,9 +207,9 @@ Partial Class Formulario_028
         Me.Label5.AutoSize = True
         Me.Label5.Location = New System.Drawing.Point(19, 191)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(39, 13)
+        Me.Label5.Size = New System.Drawing.Size(32, 13)
         Me.Label5.TabIndex = 184
-        Me.Label5.Text = "Rubro."
+        Me.Label5.Text = "Autor"
         '
         'TextBox1
         '
@@ -222,33 +246,9 @@ Partial Class Formulario_028
         Me.Label2.ForeColor = System.Drawing.Color.DimGray
         Me.Label2.Location = New System.Drawing.Point(24, 27)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(426, 19)
+        Me.Label2.Size = New System.Drawing.Size(412, 19)
         Me.Label2.TabIndex = 139
-        Me.Label2.Text = "Actualización de precios por rubros y Subrubros. Importe Fijo."
-        '
-        'RadioButton2
-        '
-        Me.RadioButton2.AutoSize = True
-        Me.RadioButton2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadioButton2.Location = New System.Drawing.Point(268, 57)
-        Me.RadioButton2.Name = "RadioButton2"
-        Me.RadioButton2.Size = New System.Drawing.Size(220, 19)
-        Me.RadioButton2.TabIndex = 196
-        Me.RadioButton2.TabStop = True
-        Me.RadioButton2.Text = "Incremento desde precio final."
-        Me.RadioButton2.UseVisualStyleBackColor = True
-        '
-        'RadioButton1
-        '
-        Me.RadioButton1.AutoSize = True
-        Me.RadioButton1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.RadioButton1.Location = New System.Drawing.Point(22, 57)
-        Me.RadioButton1.Name = "RadioButton1"
-        Me.RadioButton1.Size = New System.Drawing.Size(200, 19)
-        Me.RadioButton1.TabIndex = 195
-        Me.RadioButton1.TabStop = True
-        Me.RadioButton1.Text = "Incremento desde el Costo."
-        Me.RadioButton1.UseVisualStyleBackColor = True
+        Me.Label2.Text = "Actualización de precios por Autores y Rubros. Importe Fijo."
         '
         'Formulario_028
         '

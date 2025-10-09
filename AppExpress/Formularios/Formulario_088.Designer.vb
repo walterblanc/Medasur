@@ -36,9 +36,6 @@ Partial Class Formulario_088
         Me.Label18 = New System.Windows.Forms.Label()
         Me.TextBox23 = New System.Windows.Forms.TextBox()
         Me.Label17 = New System.Windows.Forms.Label()
-        Me.Button9 = New System.Windows.Forms.Button()
-        Me.Button8 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
@@ -99,6 +96,12 @@ Partial Class Formulario_088
         Me.PictureBox9 = New System.Windows.Forms.PictureBox()
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
         Me.Label50 = New System.Windows.Forms.Label()
+        Me.ComboBox5 = New System.Windows.Forms.ComboBox()
+        Me.Label31 = New System.Windows.Forms.Label()
+        Me.Label20 = New System.Windows.Forms.Label()
+        Me.TextBox12 = New System.Windows.Forms.TextBox()
+        Me.Label32 = New System.Windows.Forms.Label()
+        Me.TextBox25 = New System.Windows.Forms.TextBox()
         Me.GroupBox2.SuspendLayout()
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -113,6 +116,12 @@ Partial Class Formulario_088
         '
         'GroupBox2
         '
+        Me.GroupBox2.Controls.Add(Me.Label32)
+        Me.GroupBox2.Controls.Add(Me.TextBox25)
+        Me.GroupBox2.Controls.Add(Me.Label20)
+        Me.GroupBox2.Controls.Add(Me.TextBox12)
+        Me.GroupBox2.Controls.Add(Me.Label31)
+        Me.GroupBox2.Controls.Add(Me.ComboBox5)
         Me.GroupBox2.Controls.Add(Me.TextBox11)
         Me.GroupBox2.Controls.Add(Me.Label8)
         Me.GroupBox2.Controls.Add(Me.CheckBox1)
@@ -125,9 +134,6 @@ Partial Class Formulario_088
         Me.GroupBox2.Controls.Add(Me.Label18)
         Me.GroupBox2.Controls.Add(Me.TextBox23)
         Me.GroupBox2.Controls.Add(Me.Label17)
-        Me.GroupBox2.Controls.Add(Me.Button9)
-        Me.GroupBox2.Controls.Add(Me.Button8)
-        Me.GroupBox2.Controls.Add(Me.Button7)
         Me.GroupBox2.Controls.Add(Me.Button5)
         Me.GroupBox2.Controls.Add(Me.Button4)
         Me.GroupBox2.Controls.Add(Me.Button3)
@@ -316,36 +322,6 @@ Partial Class Formulario_088
         Me.Label17.Size = New System.Drawing.Size(181, 19)
         Me.Label17.TabIndex = 210
         Me.Label17.Text = "Datos personales tarjetas."
-        '
-        'Button9
-        '
-        Me.Button9.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button9.Location = New System.Drawing.Point(359, 556)
-        Me.Button9.Name = "Button9"
-        Me.Button9.Size = New System.Drawing.Size(173, 36)
-        Me.Button9.TabIndex = 24
-        Me.Button9.Text = "F7: Nota de Crédito R."
-        Me.Button9.UseVisualStyleBackColor = True
-        '
-        'Button8
-        '
-        Me.Button8.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button8.Location = New System.Drawing.Point(183, 556)
-        Me.Button8.Name = "Button8"
-        Me.Button8.Size = New System.Drawing.Size(170, 36)
-        Me.Button8.TabIndex = 23
-        Me.Button8.Text = "F6: Nota de Débito R."
-        Me.Button8.UseVisualStyleBackColor = True
-        '
-        'Button7
-        '
-        Me.Button7.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button7.Location = New System.Drawing.Point(25, 556)
-        Me.Button7.Name = "Button7"
-        Me.Button7.Size = New System.Drawing.Size(152, 36)
-        Me.Button7.TabIndex = 22
-        Me.Button7.Text = "F5: Factura R."
-        Me.Button7.UseVisualStyleBackColor = True
         '
         'Button5
         '
@@ -995,6 +971,72 @@ Partial Class Formulario_088
         Me.Label50.TabIndex = 153
         Me.Label50.Text = "Pto. Vta."
         '
+        'ComboBox5
+        '
+        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ComboBox5.FormattingEnabled = True
+        Me.ComboBox5.Location = New System.Drawing.Point(648, 489)
+        Me.ComboBox5.Margin = New System.Windows.Forms.Padding(4)
+        Me.ComboBox5.Name = "ComboBox5"
+        Me.ComboBox5.Size = New System.Drawing.Size(263, 23)
+        Me.ComboBox5.TabIndex = 226
+        '
+        'Label31
+        '
+        Me.Label31.AutoSize = True
+        Me.Label31.Font = New System.Drawing.Font("Microsoft YaHei", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label31.ForeColor = System.Drawing.Color.Gray
+        Me.Label31.Location = New System.Drawing.Point(644, 466)
+        Me.Label31.Name = "Label31"
+        Me.Label31.Size = New System.Drawing.Size(54, 19)
+        Me.Label31.TabIndex = 228
+        Me.Label31.Text = "Banco."
+        '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.Font = New System.Drawing.Font("Microsoft YaHei", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label20.ForeColor = System.Drawing.Color.Gray
+        Me.Label20.Location = New System.Drawing.Point(648, 518)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(67, 19)
+        Me.Label20.TabIndex = 230
+        Me.Label20.Text = "Importe."
+        '
+        'TextBox12
+        '
+        Me.TextBox12.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox12.ForeColor = System.Drawing.Color.Red
+        Me.TextBox12.Location = New System.Drawing.Point(648, 539)
+        Me.TextBox12.MaxLength = 15
+        Me.TextBox12.Name = "TextBox12"
+        Me.TextBox12.Size = New System.Drawing.Size(141, 22)
+        Me.TextBox12.TabIndex = 229
+        Me.TextBox12.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
+        'Label32
+        '
+        Me.Label32.AutoSize = True
+        Me.Label32.Font = New System.Drawing.Font("Microsoft YaHei", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label32.ForeColor = System.Drawing.Color.Gray
+        Me.Label32.Location = New System.Drawing.Point(644, 571)
+        Me.Label32.Name = "Label32"
+        Me.Label32.Size = New System.Drawing.Size(133, 19)
+        Me.Label32.TabIndex = 232
+        Me.Label32.Text = "Nro.Transferencia,"
+        '
+        'TextBox25
+        '
+        Me.TextBox25.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox25.ForeColor = System.Drawing.Color.Red
+        Me.TextBox25.Location = New System.Drawing.Point(648, 593)
+        Me.TextBox25.MaxLength = 10
+        Me.TextBox25.Name = "TextBox25"
+        Me.TextBox25.Size = New System.Drawing.Size(118, 22)
+        Me.TextBox25.TabIndex = 231
+        Me.TextBox25.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
         'Formulario_088
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1086,9 +1128,6 @@ Partial Class Formulario_088
     Friend WithEvents Button3 As Button
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
-    Friend WithEvents Button9 As Button
-    Friend WithEvents Button8 As Button
-    Friend WithEvents Button7 As Button
     Friend WithEvents Button5 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents Label30 As Label
@@ -1105,4 +1144,10 @@ Partial Class Formulario_088
     Friend WithEvents TextBox4 As TextBox
     Friend WithEvents TextBox11 As TextBox
     Friend WithEvents Label8 As Label
+    Friend WithEvents Label32 As Label
+    Friend WithEvents TextBox25 As TextBox
+    Friend WithEvents Label20 As Label
+    Friend WithEvents TextBox12 As TextBox
+    Friend WithEvents Label31 As Label
+    Friend WithEvents ComboBox5 As ComboBox
 End Class

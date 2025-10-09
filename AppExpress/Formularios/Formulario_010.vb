@@ -2,23 +2,15 @@
 
 Public Class Formulario_010
     Dim p_inicio As Boolean = True
-    Dim reser_Tipo As Byte = 0
     Dim reser_TipoConsul As Byte = 0
 
-    Public Sub New(ByVal v_Id As Byte, ByVal v_TipoConsul As Byte)
+    Public Sub New(ByVal v_TipoConsul As Byte)
         InitializeComponent()
-        reser_Tipo = v_Id
         reser_TipoConsul = v_TipoConsul
     End Sub
     Private Sub Formulario_010_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Label100.Text = System.Reflection.MethodBase.GetCurrentMethod().DeclaringType.Name
-
-        If reser_Tipo = 1 Then
-            Label1.Text = "Rubros"
-        Else
-            Label1.Text = "SubRubros"
-        End If
-
+        Label1.Text = "Rubros"
         inicializar_formulario()
     End Sub
 
@@ -52,35 +44,12 @@ Public Class Formulario_010
                 ConSql.Open()
             End If
 
-            'Dim InsSql As String = "Select * from Express_Rubros WHERE Estado=0 Order by Detalle "
-
-            'If reser_Tipo = 2 Then
-            '    InsSql = "Select * from Express_SubRubros WHERE Estado=0 Order by Detalle "
-            'End If
-
-            'Dim InsSql As String = "Select * from Consulta_Productos WHERE Detalle like '%" & x & "%' Order by Detalle "
-
-            'If p_inicio = True Then
-            '    p_inicio = False
-            '    InsSql = "Select top 200 * from Consulta_Productos Order by id desc "
-            'End If
-
             Dim InsSql As String = ""
 
-            If reser_Tipo = 1 Then
-                InsSql = "Select * from Express_Rubros WHERE Estado=0 And Detalle like '%" & x & "%' Order by Detalle"
-                If p_inicio = True Then
-                    p_inicio = False
-                    InsSql = "Select * from Express_Rubros WHERE Estado=0 Order by Detalle"
-                End If
-            End If
-
-            If reser_Tipo = 2 Then
-                InsSql = "Select * from Express_SubRubros WHERE Estado=0 And Detalle like '%" & x & "%' Order by Detalle"
-                If p_inicio = True Then
-                    p_inicio = False
-                    InsSql = "Select * from Express_SubRubros WHERE Estado=0 Order by Detalle"
-                End If
+            InsSql = "Select * from Express_Rubros WHERE Estado=0 And Detalle like '%" & x & "%' Order by Detalle"
+            If p_inicio = True Then
+                p_inicio = False
+                InsSql = "Select * from Express_Rubros WHERE Estado=0 Order by Detalle"
             End If
 
             Dim cmdRecordSet As New OleDbCommand(InsSql, ConSql)
@@ -112,12 +81,12 @@ Public Class Formulario_010
         If ListView1.SelectedItems.Count = 1 Then
             If reser_TipoConsul = 0 Then
                 Dim x As Long = Val(ListView1.SelectedItems.Item(0).Text)
-                Dim Formulario_open1 As New Formulario_011(x, reser_Tipo)
+                Dim Formulario_open1 As New Formulario_011(x)
                 Formulario_open1.ShowDialog()
                 inicializar_grilla()
             Else
                 rsv_Tmp_Var = Val(ListView1.SelectedItems.Item(0).Text)
-                Exit Sub
+                Me.Close()
             End If
         Else
             MessageBox.Show("Debe seleccionar un Código para esta acción !!!  ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
@@ -163,7 +132,7 @@ Public Class Formulario_010
         Call Boton_Eliminar()
     End Sub
     Private Sub Boton_Alta()
-        Dim Formulario_open1 As New Formulario_011(0, reser_Tipo)
+        Dim Formulario_open1 As New Formulario_011(0)
         Formulario_open1.ShowDialog()
         Call inicializar_grilla()
 
@@ -184,7 +153,7 @@ Public Class Formulario_010
 
         Dim xTit1 As String = "Confirmación de Eliminación del Item."
         Dim xMsg1 As String = "Confirme con Seguridad la baja del registro !!!"
-        Dim FormularioX_open As New Formulario_003(xTit1, xMsg1)
+        Dim FormularioX_open As New Formulario_019(xTit1, xMsg1)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -202,13 +171,8 @@ Public Class Formulario_010
 
         Dim InsSql As String = ""
 
-        If reser_Tipo = 1 Then
-            InsSql = "UPDATE Express_Rubros SET Estado=9,"
-            InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & x & " "
-        Else
-            InsSql = "UPDATE Express_SubRubros SET Estado=9,"
-            InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & x & " "
-        End If
+        InsSql = "UPDATE Express_Rubros SET Estado=9,"
+        InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & x & " "
 
         If ejecucion_comando_sql(InsSql) = 0 Then
             MessageBox.Show("Ha ocurrido un error al intentar Eliminar Registro !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -242,4 +206,6 @@ Public Class Formulario_010
         End If
         Call inicializar_grilla()
     End Sub
+
+
 End Class

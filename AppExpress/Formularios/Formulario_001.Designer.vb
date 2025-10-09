@@ -31,7 +31,9 @@ Partial Class Formulario_001
         Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.GroupBox1.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label3
@@ -39,9 +41,10 @@ Partial Class Formulario_001
         Me.Label3.AutoSize = True
         Me.Label3.Location = New System.Drawing.Point(30, 667)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(297, 13)
+        Me.Label3.Size = New System.Drawing.Size(404, 13)
         Me.Label3.TabIndex = 130
-        Me.Label3.Text = "CopyRight 2023. Venta Express. Jose Berrios. La Esperanza. "
+        Me.Label3.Text = "CopyRight 2025. Venta Express. Secretaria de Cultura de la Provincia de La Pampa." &
+    ""
         '
         'Label17
         '
@@ -136,12 +139,23 @@ Partial Class Formulario_001
         Me.ComboBox1.Size = New System.Drawing.Size(204, 21)
         Me.ComboBox1.TabIndex = 3
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.Image = Global.AppExpress.My.Resources.Resources.LOGO
+        Me.PictureBox1.Location = New System.Drawing.Point(520, 211)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(524, 275)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox1.TabIndex = 134
+        Me.PictureBox1.TabStop = False
+        '
         'Formulario_001
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.LightSteelBlue
         Me.ClientSize = New System.Drawing.Size(1391, 718)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.Label17)
         Me.Controls.Add(Me.Label3)
@@ -152,6 +166,7 @@ Partial Class Formulario_001
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -166,4 +181,5 @@ Partial Class Formulario_001
     Friend WithEvents ComboBox1 As ComboBox
     Friend WithEvents Button1 As Button
     Friend WithEvents BtnAceptar As Button
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

@@ -14,13 +14,10 @@ Imports Microsoft.VisualBasic
 Imports System.Drawing
 
 Public Class Formulario_011
-
     Dim reser_Id As Long = 0
-    Dim reser_Tipo As Byte = 0
-    Public Sub New(ByVal v_Id As Long, ByVal v_Tipo As Byte)
+    Public Sub New(ByVal v_Id As Long)
         InitializeComponent()
         reser_Id = v_Id
-        reser_Tipo = v_Tipo
     End Sub
 
     Private Sub TextBox17_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox17.KeyPress
@@ -56,14 +53,7 @@ Public Class Formulario_011
                 ConSql.Open()
             End If
 
-            Dim InsSql As String = ""
-
-            If reser_Tipo = 1 Then
-                InsSql = "Select * from Express_Rubros Where Id=" & reser_Id & " "
-            Else
-                InsSql = "Select * from Express_SubRubros Where Id=" & reser_Id & " "
-            End If
-
+            Dim InsSql As String = "Select * from Express_Rubros Where Id=" & reser_Id & " "
             Dim cmdBuscar As New OleDbCommand(InsSql, ConSql)
             Dim drBuscar As OleDbDataReader = cmdBuscar.ExecuteReader
 
@@ -107,30 +97,15 @@ Public Class Formulario_011
 
         Dim InsSql As String = ""
 
-        If reser_Tipo = 1 Then
-            If reser_Id = 0 Then
-                InsSql = "Insert Into Express_Rubros (Detalle,"
-                InsSql = InsSql & "UsuarioAlta,HoraAlta,FechaAlta) VALUES "
-                InsSql = InsSql & "('" & v_1 & "',"
-                InsSql = InsSql & "" & j1 & ",'" & j3 & "','" & j2 & "')"
-            Else
-                InsSql = "Update Express_Rubros SET  Detalle='" & v_1 & "',"
-                InsSql = InsSql & "UsuarioAlta=" & j1 & ",HoraAlta='" & j3 & "',FechaAlta='" & j2 & "' WHERE Id=" & reser_Id & " "
-            End If
+        If reser_Id = 0 Then
+            InsSql = "Insert Into Express_Rubros (Detalle,"
+            InsSql = InsSql & "UsuarioAlta,HoraAlta,FechaAlta) VALUES "
+            InsSql = InsSql & "('" & v_1 & "',"
+            InsSql = InsSql & "" & j1 & ",'" & j3 & "','" & j2 & "')"
+        Else
+            InsSql = "Update Express_Rubros SET  Detalle='" & v_1 & "',"
+            InsSql = InsSql & "UsuarioAlta=" & j1 & ",HoraAlta='" & j3 & "',FechaAlta='" & j2 & "' WHERE Id=" & reser_Id & " "
         End If
-
-        If reser_Tipo = 2 Then
-            If reser_Id = 0 Then
-                InsSql = "Insert Into Express_SubRubros (Detalle,"
-                InsSql = InsSql & "UsuarioAlta,HoraAlta,FechaAlta) VALUES "
-                InsSql = InsSql & "('" & v_1 & "',"
-                InsSql = InsSql & "" & j1 & ",'" & j3 & "','" & j2 & "')"
-            Else
-                InsSql = "Update Express_SubRubros SET  Detalle='" & v_1 & "',"
-                InsSql = InsSql & "UsuarioAlta=" & j1 & ",HoraAlta='" & j3 & "',FechaAlta='" & j2 & "' WHERE Id=" & reser_Id & " "
-            End If
-        End If
-
 
         If ejecucion_comando_sql(InsSql) = 0 Then
             MessageBox.Show("Ha ocurrido un error al intentar Actualizar Productos !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -145,7 +120,7 @@ Public Class Formulario_011
 
         Dim xTit1 As String = "Confirmación de Eliminación del Registro."
         Dim xMsg1 As String = "Confirme con Seguridad la baja del Registro !!!"
-        Dim FormularioX_open As New Formulario_003(xTit1, xMsg1)
+        Dim FormularioX_open As New Formulario_019(xTit1, xMsg1)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -162,15 +137,8 @@ Public Class Formulario_011
         j3 = TimeOfDay.ToString("hh:mm:ss")
 
         Dim InsSql As String = ""
-
-        If reser_Tipo = 1 Then
-            InsSql = "UPDATE Express_Rubros SET Estado=9,"
-            InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & reser_Id & " "
-        End If
-        If reser_Tipo = 2 Then
-            InsSql = "UPDATE Express_SubRubros SET Estado=9,"
-            InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & reser_Id & " "
-        End If
+        InsSql = "UPDATE Express_Rubros SET Estado=9,"
+        InsSql = InsSql & "UsuarioBaja=" & j1 & ",HoraBaja='" & j3 & "',FechaBaja='" & j2 & "' WHERE Id=" & reser_Id & " "
 
         If ejecucion_comando_sql(InsSql) = 0 Then
             MessageBox.Show("Ha ocurrido un error al intentar Eliminar Parámetro !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)

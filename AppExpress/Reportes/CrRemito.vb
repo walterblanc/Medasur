@@ -18,7 +18,7 @@ Imports System
 Imports System.ComponentModel
 
 
-Public Class CrPresupuestos_09
+Public Class CrRemito
     Inherits ReportClass
     
     Public Sub New()
@@ -27,7 +27,7 @@ Public Class CrPresupuestos_09
     
     Public Overrides Property ResourceName() As String
         Get
-            Return "CrPresupuestos_09.rpt"
+            Return "CrRemito.rpt"
         End Get
         Set
             'Do nothing
@@ -45,7 +45,7 @@ Public Class CrPresupuestos_09
     
     Public Overrides Property FullResourceName() As String
         Get
-            Return "AppExpress.CrPresupuestos_09.rpt"
+            Return "AppExpress.CrRemito.rpt"
         End Get
         Set
             'Do nothing
@@ -94,7 +94,7 @@ Public Class CrPresupuestos_09
 End Class
 
 <System.Drawing.ToolboxBitmapAttribute(GetType(CrystalDecisions.[Shared].ExportOptions), "report.bmp")>  _
-Public Class CachedCrPresupuestos_09
+Public Class CachedCrRemito
     Inherits Component
     Implements ICachedReport
     
@@ -136,7 +136,7 @@ Public Class CachedCrPresupuestos_09
     End Property
     
     Public Overridable Function CreateReport() As CrystalDecisions.CrystalReports.Engine.ReportDocument Implements CrystalDecisions.ReportSource.ICachedReport.CreateReport
-        Dim rpt As CrPresupuestos_09 = New CrPresupuestos_09()
+        Dim rpt As CrRemito = New CrRemito()
         rpt.Site = Me.Site
         Return rpt
     End Function

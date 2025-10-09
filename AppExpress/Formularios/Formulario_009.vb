@@ -31,6 +31,17 @@ Public Class Formulario_009
             e.Handled = True
         End If
     End Sub
+    Private Sub TextBox11_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox11.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            SendKeys.Send("{TAB}")
+        End If
+        Dim KeyAscii As Short = CShort(Asc(e.KeyChar))
+        KeyAscii = CShort(SoloNumeros(KeyAscii))
+        If KeyAscii = 0 Then
+            e.Handled = True
+        End If
+    End Sub
 
     Private Sub TextBox17_KeyPress(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles TextBox17.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
@@ -159,18 +170,19 @@ Public Class Formulario_009
                     TextBox2.Text = FormatNumber(drBuscar("Costo").ToString, 2)
                     TextBox4.Text = FormatNumber(drBuscar("Ganan").ToString, 2)
                     TextBox5.Text = FormatNumber(drBuscar("Precio").ToString, 2)
+                    TextBox11.Text = FormatNumber(drBuscar("Cantidad").ToString, 2)
                     TextBox6.Text = drBuscar("Rubro").ToString
-                    TextBox8.Text = drBuscar("SubRubro").ToString
+                    TextBox8.Text = drBuscar("Autor").ToString
                     xExiste = True
                 End If
             End If
             drBuscar.Close()
 
             If TextBox6.Text.Trim <> "" Then
-                TextBox7.Text = Retorna_Nombre_Rubro(Val(TextBox6.Text.Trim), 1)
+                TextBox7.Text = Retorna_Nombre_Autor(Val(TextBox6.Text))
             End If
             If TextBox8.Text.Trim <> "" Then
-                TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text.Trim), 2)
+                TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text.Trim))
             End If
 
             If xExiste = True And xCodigoBar <> "" Then
@@ -195,10 +207,11 @@ Public Class Formulario_009
         TextBox3.Text = ""
         TextBox10.Text = ""
         TextBox17.Text = ""
-        TextBox1.Text = "21.00"
+        TextBox1.Text = "0.00"
         TextBox2.Text = "0.00"
         TextBox4.Text = "0.00"
         TextBox5.Text = "0.00"
+        TextBox11.Text = "0.00"
         TextBox6.Text = ""
         TextBox8.Text = ""
         TextBox7.Text = ""
@@ -266,6 +279,7 @@ Public Class Formulario_009
 
         Dim v_9 As Integer = 1
         Dim v_10 As Integer = 1
+        Dim v_11 As Double = Retornar_Numero_String(TextBox11.Text.Trim)
 
         If TextBox6.Text.Trim <> "" Then
             v_9 = Retornar_Numero_String_Entero(TextBox6.Text.Trim)
@@ -281,13 +295,13 @@ Public Class Formulario_009
 
             rsv_Seleccion_String = v_2
 
-            InsSql = "Insert Into Express_Productos (CodBarr,Detalle,Proveedor,Exento,Alicuota,Costo,Ganan,Precio,Rubro,SubRubro,"
+            InsSql = "Insert Into Express_Productos (CodBarr,Detalle,Proveedor,Exento,Alicuota,Costo,Ganan,Precio,Autor,Rubro,Cantidad,"
             InsSql = InsSql & "UsuarioAlta,HoraAlta,FechaAlta) VALUES "
-            InsSql = InsSql & "('" & v_1 & "','" & v_2 & "'," & v_3 & "," & v_4 & "," & v_5 & "," & v_6 & "," & v_7 & "," & v_8 & "," & v_9 & "," & v_10 & ","
+            InsSql = InsSql & "('" & v_1 & "','" & v_2 & "'," & v_3 & "," & v_4 & "," & v_5 & "," & v_6 & "," & v_7 & "," & v_8 & "," & v_9 & "," & v_10 & "," & v_11 & ","
             InsSql = InsSql & "" & j1 & ",'" & j3 & "','" & j2 & "')"
         Else
             InsSql = "Update Express_Productos SET  CodBarr='" & v_1 & "',Detalle='" & v_2 & "',Proveedor=" & v_3 & ",Exento=" & v_4 & ","
-            InsSql = InsSql & "Alicuota=" & v_5 & ",Costo=" & v_6 & ",Ganan=" & v_7 & ",Precio=" & v_8 & ",Rubro=" & v_9 & ",SubRubro=" & v_10 & ","
+            InsSql = InsSql & "Alicuota=" & v_5 & ",Costo=" & v_6 & ",Ganan=" & v_7 & ",Precio=" & v_8 & ",Autor=" & v_9 & ",Rubro=" & v_10 & ",Cantidad=" & v_11 & ","
             InsSql = InsSql & "UsuarioAlta=" & j1 & ",HoraAlta='" & j3 & "',FechaAlta='" & j2 & "' WHERE Id=" & reser_Id & " "
         End If
 
@@ -296,9 +310,16 @@ Public Class Formulario_009
             Exit Sub
         End If
 
+        If reser_Id = 0 Then
+            MessageBox.Show("Producto Ingresado !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Else
+            MessageBox.Show("Producto Actualizado !!! ... ", rsv_NombreModulo, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+
         'Quedo en Alta de Producto 
         TextBox3.Text = ""
         TextBox10.Text = ""
+        TextBox17.Text = ""
 
         reser_Id = 0
         Button1.Visible = False
@@ -313,10 +334,11 @@ Public Class Formulario_009
         TextBox1.Text = Retorna_Numero_Formateado(TextBox1.Text.Trim)
 
         If Val(TextBox1.Text.Trim) <> 0 And Val(TextBox1.Text.Trim) <> 21 And Val(TextBox1.Text.Trim) <> 10.5 Then
-            TextBox1.Text = "21.00"
+            TextBox1.Text = "0.00"
         End If
-
-
+    End Sub
+    Private Sub TextBox11_Validated(sender As Object, e As EventArgs) Handles TextBox11.Validated
+        TextBox11.Text = Retorna_Numero_Formateado(TextBox11.Text.Trim)
     End Sub
     Private Sub TextBox2_Validated(sender As Object, e As EventArgs) Handles TextBox2.Validated
         TextBox2.Text = Retorna_Numero_Formateado(TextBox2.Text.Trim)
@@ -336,7 +358,7 @@ Public Class Formulario_009
 
         Dim xTit1 As String = "Confirmación de Eliminación de Producto."
         Dim xMsg1 As String = "Confirme con Seguridad la baja del producto !!!"
-        Dim FormularioX_open As New Formulario_003(xTit1, xMsg1)
+        Dim FormularioX_open As New Formulario_019(xTit1, xMsg1)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -388,16 +410,16 @@ Public Class Formulario_009
             Call Eliminar_Registro()
         End If
         If e.KeyCode = Keys.F3 Then
-            Call Boton_rubros(1)
+            Call Boton_Rubros()
         End If
         If e.KeyCode = Keys.F4 Then
-            Call Boton_rubros(2)
+            Call Boton_Autores()
         End If
         If e.KeyCode = Keys.F12 Or e.KeyCode = Keys.Escape Then
             Call boton_salir()
         End If
     End Sub
-    Private Function Retorna_Nombre_Rubro(ByVal X As Integer, ByVal T As Byte) As String
+    Private Function Retorna_Nombre_Rubro(ByVal X As Integer) As String
         Dim r As String = ""
         If X = 0 Then
             Retorna_Nombre_Rubro = r
@@ -410,13 +432,7 @@ Public Class Formulario_009
                 ConSql.Open()
             End If
 
-            Dim Sql As String = ""
-            If T = 1 Then
-                Sql = "Select * From Express_Rubros WHERE Id= " & X & ""
-            End If
-            If T = 2 Then
-                Sql = "Select * From Express_SubRubros WHERE Id= " & X & ""
-            End If
+            Dim Sql As String = "Select * From Express_Rubros WHERE Id= " & X & ""
 
             Dim cmdTemp As New OleDbCommand(Sql, ConSql)
             Dim drTemp As OleDbDataReader = cmdTemp.ExecuteReader
@@ -434,15 +450,14 @@ Public Class Formulario_009
     End Function
 
     Private Sub TextBox6_Validated(sender As Object, e As EventArgs) Handles TextBox6.Validated
-
         If TextBox6.Text.Trim = "" Then
             rsv_Seleccion_String = ""
-            Dim Formulario_open1 As New Formulario_012(1)
+            Dim Formulario_open1 As New Formulario_031(1)
             Formulario_open1.ShowDialog()
             TextBox6.Text = rsv_Seleccion_String
-            TextBox7.Text = Retorna_Nombre_Rubro(Val(TextBox6.Text), 1)
+            TextBox7.Text = Retorna_Nombre_Autor(Val(TextBox6.Text))
         Else
-            TextBox7.Text = Retorna_Nombre_Rubro(Val(TextBox6.Text), 1)
+            TextBox7.Text = Retorna_Nombre_Autor(Val(TextBox6.Text))
         End If
 
     End Sub
@@ -451,33 +466,41 @@ Public Class Formulario_009
     Private Sub TextBox8_Validated(sender As Object, e As EventArgs) Handles TextBox8.Validated
         If TextBox8.Text.Trim = "" Then
             rsv_Seleccion_String = ""
-            Dim Formulario_open1 As New Formulario_012(2)
+            Dim Formulario_open1 As New Formulario_012()
             Formulario_open1.ShowDialog()
             TextBox8.Text = rsv_Seleccion_String
-            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text), 2)
+            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text))
         Else
-            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text), 2)
+            TextBox9.Text = Retorna_Nombre_Rubro(Val(TextBox8.Text))
         End If
     End Sub
 
-    Private Sub Boton_Rubros(ByVal x As Byte)
+    Private Sub Boton_Rubros()
         rsv_Tmp_Var = ""
-        Dim Formulario_open1 As New Formulario_010(x, 0)
+        Dim Formulario_open1 As New Formulario_010(1)
         Formulario_open1.ShowDialog()
-        TextBox6.Text = rsv_Tmp_Var
+        TextBox8.Text = rsv_Tmp_Var
+        TextBox8.Select()
     End Sub
 
     Private Sub TextBox8_LostFocus(sender As Object, e As EventArgs) Handles TextBox8.LostFocus
         TextBox8.Text = TextBox8.Text.Trim.ToUpper
     End Sub
 
+    Private Sub Boton_Autores()
+        rsv_Seleccion_String = ""
+        Dim Formulario_open1 As New Formulario_031(1)
+        Formulario_open1.ShowDialog()
+        TextBox6.Text = rsv_Seleccion_String
+        TextBox6.Select()
+    End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        Call Boton_rubros(1)
+        Call Boton_Autores()
     End Sub
 
     Private Sub Button5_Click_1(sender As Object, e As EventArgs) Handles Button5.Click
-        Call Boton_Rubros(2)
+        Call Boton_Rubros()
     End Sub
 
     Private Sub TextBox6_TextChanged(sender As Object, e As EventArgs) Handles TextBox6.TextChanged
@@ -521,4 +544,28 @@ Public Class Formulario_009
     Private Sub TextBox10_Validated(sender As Object, e As EventArgs) Handles TextBox10.Validated
         Call lectura(2)
     End Sub
+    Private Function Retorna_Nombre_Autor(ByVal X As Long) As String
+        Dim r As String = ""
+        Try
+            Dim Conexion As String = "Provider=SQLOLEDB.1;data source = '" & rsv_Servidor & "'; initial catalog = '" & rsv_Database & "'; user id = 'usuariodb'; password = '12345678'"
+            Dim ConSql As New OleDbConnection(Conexion)
+            If ConSql.State = ConnectionState.Closed Then
+                ConSql.Open()
+            End If
+
+            Dim Sql As String = "Select * From Express_Autores WHERE Numero= " & X & " And Estado = 0 "
+            Dim cmdTemp As New OleDbCommand(Sql, ConSql)
+            Dim drTemp As OleDbDataReader = cmdTemp.ExecuteReader
+            If drTemp.HasRows Then 'Tiene filas
+                If drTemp.Read = True Then
+                    r = drTemp("Nombre").ToString()
+                End If
+            End If
+        Catch ex As Exception
+            MessageBox.Show(ex.Message.ToString, rsv_NombreModulo, MessageBoxButtons.OK)
+        Finally
+            Retorna_Nombre_Autor = r
+        End Try
+
+    End Function
 End Class

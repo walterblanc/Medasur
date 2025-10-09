@@ -333,17 +333,9 @@ Public Class Formulario_002
         Call Boton_Comprobante(4)
     End Sub
 
-    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
-        Call Boton_Comprobante(5)
-    End Sub
 
-    Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        Call Boton_Comprobante(6)
-    End Sub
 
-    Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
-        Call Boton_Comprobante(7)
-    End Sub
+
     Private Sub Boton_Comprobante(ByVal x As Byte)
 
         Dim xTit As String = "Envío de Mail"
@@ -372,7 +364,7 @@ Public Class Formulario_002
 
         xTit = "Confirmación de Cierre de Venta/Presupuesto"
         xMsg = "Confirme con Seguridad el proceso de venta !!!"
-        Dim FormularioX_open As New Formulario_003(xTit, xMsg)
+        Dim FormularioX_open As New Formulario_019(xTit, xMsg)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -886,6 +878,11 @@ Public Class Formulario_002
                 cmdActualizar.ExecuteNonQuery()
                 cmdActualizar.Dispose()
 
+
+                If x_Pendiente = False Then
+                    IncrementarDecrementarStock(xTipo, x_16, x_18)
+                End If
+
             Next
 
         Catch ex As Exception
@@ -1074,6 +1071,8 @@ Public Class Formulario_002
                 Dim cmdActualizar As New OleDbCommand(Sql, ConSql)
                 cmdActualizar.ExecuteNonQuery()
                 cmdActualizar.Dispose()
+
+                IncrementarDecrementarStock(x, x_16, x_18)
 
             Next
 

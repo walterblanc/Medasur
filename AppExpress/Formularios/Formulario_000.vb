@@ -593,6 +593,11 @@ Public Class Formulario_000
             Call Boton_Clientes()
         End If
         If e.KeyCode = Keys.F7 Then
+            Call Boton_Autores()
+        End If
+
+
+        If e.KeyCode = Keys.F8 Then
             Call Boton_Administrativo()
         End If
         If e.KeyCode = Keys.F9 Then
@@ -631,6 +636,11 @@ Public Class Formulario_000
         Formulario_open1.ShowDialog()
         TextBox1.Select()
     End Sub
+    Private Sub Boton_Autores()
+        Dim Formulario_open1 As New Formulario_031(0)
+        Formulario_open1.ShowDialog()
+        TextBox1.Select()
+    End Sub
     Private Sub Boton_Administrativo()
         Me.Opacity = 0.3
         Dim Formulario_open1 As New Formulario_022()
@@ -643,7 +653,7 @@ Public Class Formulario_000
         Dim xTit As String = "Salir de la Aplicación"
         Dim xMsg As String = "Confirme con seguridad que desea salir de la Applicación !!!"
 
-        Dim FormularioX_open As New Formulario_003(xTit, xMsg)
+        Dim FormularioX_open As New Formulario_019(xTit, xMsg)
         FormularioX_open.ShowDialog()
         If rsv_Io_dialog = 0 Then
             Exit Sub
@@ -657,6 +667,10 @@ Public Class Formulario_000
         Dim Formulario_open1 As New Formulario_004()
         Formulario_open1.ShowDialog()
         TextBox1.Select()
+    End Sub
+    Private Sub boton_CambioClave()
+        Dim Formulario_open1 As New Formulario_003()
+        Formulario_open1.ShowDialog()
     End Sub
 
     Private Sub boton_limpiar()
@@ -793,7 +807,7 @@ Public Class Formulario_000
     End Sub
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
-        Call Boton_Clientes
+        Call Boton_Clientes()
     End Sub
 
 
@@ -824,7 +838,7 @@ Public Class Formulario_000
 
     End Sub
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        Call Boton_Administrativo
+        Call Boton_Administrativo()
     End Sub
 
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles TextBox1.TextChanged
@@ -885,7 +899,7 @@ Public Class Formulario_000
         TextBox1.Text = ""
         TextBox8.Text = ""
         TextBox5.Text = ""
-        TextBox9.Text = "21.00"
+        TextBox9.Text = "0.00"
         TextBox4.Text = "1.00"
         TextBox6.Text = "0.00"
         TextBox7.Text = "0.00"
@@ -973,7 +987,15 @@ Public Class Formulario_000
         End If
     End Sub
 
-    Private Sub TextBox1_KeyUp(sender As Object, e As KeyEventArgs) Handles TextBox1.KeyUp
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Call boton_CambioClave()
 
+        If rsv_CambioClaveRealizado = True Then
+            End
+        End If
+    End Sub
+
+    Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click
+        Boton_Autores
     End Sub
 End Class
